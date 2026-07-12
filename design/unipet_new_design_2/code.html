@@ -1,0 +1,357 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Unipet - Pet Care Management</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#46617f",
+                      "primary-container": "#fbcfe8",
+                      "on-primary-container": "#78566b",
+                      "on-background": "#121c28",
+                      "on-tertiary-container": "#4a55bd",
+                      "surface-container-highest": "#d9e3f4",
+                      "primary-fixed-dim": "#e5bad3",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed-dim": "#bdc2ff",
+                      "outline-variant": "#d1c3c9",
+                      "surface-container": "#e5eeff",
+                      "on-secondary-fixed": "#001d35",
+                      "tertiary": "#4953bc",
+                      "on-tertiary-fixed": "#000767",
+                      "tertiary-fixed": "#e0e0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#2c1325",
+                      "secondary-fixed": "#d0e4ff",
+                      "surface-container-low": "#eef4ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-primary-fixed-variant": "#5c3d51",
+                      "surface-variant": "#d9e3f4",
+                      "on-secondary-fixed-variant": "#2d4965",
+                      "secondary-container": "#c1dcff",
+                      "primary-fixed": "#ffd8ed",
+                      "outline": "#807479",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#2f3aa3",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "inverse-surface": "#27313e",
+                      "surface-tint": "#765469",
+                      "inverse-primary": "#e5bad3",
+                      "secondary-fixed-dim": "#adc9eb",
+                      "tertiary-container": "#d6d8ff",
+                      "on-surface-variant": "#4e4449",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#dfe9fa",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#d1dbec",
+                      "secondary": "#45607e",
+                      "on-surface": "#121c28",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "primary": "#765469",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "48px",
+                      "container-padding": "24px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "stack-md": "24px",
+                      "stack-sm": "12px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Be Vietnam Pro"],
+                      "body-lg": ["Be Vietnam Pro"],
+                      "body-md": ["Be Vietnam Pro"],
+                      "label-sm": ["Be Vietnam Pro"],
+                      "body-sm": ["Be Vietnam Pro"],
+                      "headline-sm": ["Be Vietnam Pro"],
+                      "headline-lg-mobile": ["Be Vietnam Pro"],
+                      "label-md": ["Be Vietnam Pro"],
+                      "headline-md": ["Be Vietnam Pro"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1c3c9;
+            border-radius: 10px;
+        }
+
+        .pet-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .pet-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .active-nav-item {
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- Sidebar Navigation Shell -->
+<aside class="hidden lg:flex flex-col h-screen p-container-padding border-r border-outline-variant/20 bg-surface-container-lowest fixed left-0 top-0 w-[280px] z-50">
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">unipet</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Pet Care Management</p>
+</div>
+<nav class="flex flex-col gap-base flex-grow">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full transition-all duration-200" href="{{DATA:SCREEN:SCREEN_2}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Pets (Active) -->
+<a class="flex items-center gap-stack-sm bg-primary-container text-on-primary-container rounded-full px-gutter py-stack-sm active-nav-item" href="{{DATA:SCREEN:SCREEN_21}}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label-md text-label-md">Pets</span>
+</a>
+<!-- Schedule (Inactive) -->
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full transition-all duration-200" href="{{DATA:SCREEN:SCREEN_10}}">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<div class="mt-stack-md pt-stack-md border-t border-outline-variant/20">
+<a href="{{DATA:SCREEN:SCREEN_4}}" class="w-full flex items-center justify-center gap-base bg-secondary text-on-secondary py-stack-sm rounded-full font-label-md hover:opacity-90 transition-opacity"><span class="material-symbols-outlined">add</span>Add New Pet</a>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-base">
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full transition-all duration-200" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:ml-[280px] min-h-screen flex flex-col">
+<!-- Top Navigation Bar Shell -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-container-padding py-base bg-surface/80 backdrop-blur-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-stack-md flex-1">
+<div class="lg:hidden font-headline-md text-headline-md font-bold text-primary">unipet</div>
+<div class="relative max-w-md w-full hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search your pets..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<button class="p-base rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-base rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+<a href="{{DATA:SCREEN:SCREEN_16}}" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container block"><img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly pet owner..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ_0FudS24OlKscB31IPYuQIzXiC-KhiY8rfseVQIywG5avG417iY53uvsE1-bBdC8Jjw3UaXR0gjcDWwgMbOEs4R9DJc-xsPM2xdxrEP-Z8uvsyZNxVqp8-MW1dinQLi1X6-YaLTRfG-6O4G_v5i0_qtM-FE2pl87L5PIt5YX4beLBWkbYHi7X3yE-aWLpxCZBffhk9D522bCN1-LWCh0p874KTvMp5cl-sKrDetxVAmH_kQ-Kajb2Q"></a>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="p-container-padding flex-grow">
+<section class="mb-stack-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-sm mb-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">My Pets</h2>
+<p class="text-on-surface-variant font-body-md">You have 3 active pet profiles</p>
+</div>
+<div class="flex items-center gap-base">
+<button class="flex items-center gap-base px-gutter py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-base px-gutter py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                            Sort
+                        </button>
+</div>
+</div>
+<!-- Bento Grid for Pets -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Pet Card: Luna -->
+<a href="{{DATA:SCREEN:SCREEN_24}}" class="pet-card bg-surface-container-lowest rounded-xl p-stack-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/10 block"> <div class="flex items-start justify-between mb-stack-md"> <div class="flex items-center gap-stack-sm"> <div class="w-16 h-16 rounded-full overflow-hidden ring-4 ring-primary-container/30"> <img class="w-full h-full object-cover" data-alt="A close-up portrait of a fluffy white Samoyed dog..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBArxk-YP4bLVVqO_5m2lByt-SJCqN04b7TTZJhwPlOZ073_KLCWgIXinJFvT2hHKvcKTIkoD0pjWGwKGN-uNaimjE8ANauDKWTprGnRfy_FTRJBBD99D7OXvP0XDjv1oAa4iLENwk8EFwtw30yd9R4kJscbJppBAE7Cu-qtrOLNQaUYv1npYDDxWfp8n40qv2yCCkwDuWZDgTt_cTflP-YtmQzhIWqM-PSaTooUGlnIfH7R2CYCMQ47w"> </div> <div> <h3 class="font-headline-sm text-headline-sm text-on-surface">Luna</h3> <span class="inline-block px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-md">Healthy</span> </div> </div> <button class="text-outline hover:text-primary transition-colors"> <span class="material-symbols-outlined">more_vert</span> </button> </div> <div class="space-y-stack-sm py-stack-sm border-t border-outline-variant/10 border-b mb-stack-md"> <div class="flex justify-between items-center text-body-sm"> <span class="text-on-surface-variant">Breed</span> <span class="text-on-surface font-medium">Samoyed</span> </div> <div class="flex justify-between items-center text-body-sm"> <span class="text-on-surface-variant">Age</span> <span class="text-on-surface font-medium">2 years</span> </div> </div> <div class="bg-surface-container-low rounded-lg p-stack-sm"> <div class="flex items-center gap-base text-tertiary mb-1"> <span class="material-symbols-outlined text-[20px]">event</span> <span class="text-label-md font-label-md">Next Appointment</span> </div> <p class="text-body-sm text-on-surface font-medium pl-8">Vaccine Booster - May 12</p> </div> </a>
+<!-- Pet Card: Oliver -->
+<a href="{{DATA:SCREEN:SCREEN_24}}" class="pet-card bg-surface-container-lowest rounded-xl p-stack-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/10 block"> <div class="flex items-start justify-between mb-stack-md"> <div class="flex items-center gap-stack-sm"> <div class="w-16 h-16 rounded-full overflow-hidden ring-4 ring-tertiary-container/30"> <img class="w-full h-full object-cover" data-alt="An elegant Ginger Tabby cat..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWIG5-O2UWrQWeqow8LapxIx86kBDC0S9h38RArl2pk0YtHkGSxHcfbUQM0vf8ahUO1Fd_p9BbkQvYFoMtdJZ3l8vDWXm5x5NfK4czykDuE4L26iTBuFllkh5dc8rJltlG5HFJIdnvC7VRd5xa60ImUvvbpm9v8ni43l2yi6fbrGsp7LNjpdet9d5tT9gVC-ouZUYGbmTdxMbL1BRogFixNGp66wlR51HlcpLnPC3nuGzvgOaL6zVgTA"> </div> <div> <h3 class="font-headline-sm text-headline-sm text-on-surface">Oliver</h3> <span class="inline-block px-3 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-md">Check-up Due</span> </div> </div> <button class="text-outline hover:text-primary transition-colors"> <span class="material-symbols-outlined">more_vert</span> </button> </div> <div class="space-y-stack-sm py-stack-sm border-t border-outline-variant/10 border-b mb-stack-md"> <div class="flex justify-between items-center text-body-sm"> <span class="text-on-surface-variant">Breed</span> <span class="text-on-surface font-medium">Ginger Tabby</span> </div> <div class="flex justify-between items-center text-body-sm"> <span class="text-on-surface-variant">Age</span> <span class="text-on-surface font-medium">4 years</span> </div> </div> <div class="bg-tertiary-container/20 rounded-lg p-stack-sm"> <div class="flex items-center gap-base text-tertiary mb-1"> <span class="material-symbols-outlined text-[20px]">notification_important</span> <span class="text-label-md font-label-md text-error">Overdue</span> </div> <p class="text-body-sm text-on-surface font-medium pl-8">Annual Dental Cleaning</p> </div> </a>
+<!-- Pet Card: Bella -->
+<a href="{{DATA:SCREEN:SCREEN_24}}" class="pet-card bg-surface-container-lowest rounded-xl p-stack-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/10 block"> <div class="flex items-start justify-between mb-stack-md"> <div class="flex items-center gap-stack-sm"> <div class="w-16 h-16 rounded-full overflow-hidden ring-4 ring-secondary-container/30"> <img class="w-full h-full object-cover" data-alt="A close-up of a small, energetic Beagle puppy..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGybRyAcEDCtGhwu2wAu22K8afsk-wsVtGlcoNnU2yIxRlWzCREPiNudUU_pbFh8YDHmITGYN3mujFK8vvMSzvt706-iqtXxfOmdYdmnguD5YWdqw0TSJ4PpxXAouBXBvmgK1P5kXIbxx7UQdwHW2w8H4rQqTzHtdxlKW5HAmv25R6D-FeEcWi6gUfLnfmFj0wuyI2bQNb0BvPPlaxKdZ0fK0TRFyGmgidqaMXB7066eDA8vQ-kf9jiw"> </div> <div> <h3 class="font-headline-sm text-headline-sm text-on-surface">Bella</h3> <span class="inline-block px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-md">In Treatment</span> </div> </div> <button class="text-outline hover:text-primary transition-colors"> <span class="material-symbols-outlined">more_vert</span> </button> </div> <div class="space-y-stack-sm py-stack-sm border-t border-outline-variant/10 border-b mb-stack-md"> <div class="flex justify-between items-center text-body-sm"> <span class="text-on-surface-variant">Breed</span> <span class="text-on-surface font-medium">Beagle</span> </div> <div class="flex justify-between items-center text-body-sm"> <span class="text-on-surface-variant">Age</span> <span class="text-on-surface font-medium">6 months</span> </div> </div> <div class="bg-primary-container/10 rounded-lg p-stack-sm"> <div class="flex items-center gap-base text-primary mb-1"> <span class="material-symbols-outlined text-[20px]">medical_services</span> <span class="text-label-md font-label-md">Medication Schedule</span> </div> <p class="text-body-sm text-on-surface font-medium pl-8">Deworming - Tomorrow, 8 AM</p> </div> </a>
+<!-- Add New Pet Empty State Card -->
+<a href="{{DATA:SCREEN:SCREEN_4}}" class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-stack-md border-2 border-dashed border-outline-variant hover:border-primary-container hover:bg-surface-container-low transition-all flex flex-col items-center justify-center min-h-[280px]"> <div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mb-stack-sm group-hover:scale-110 transition-transform"> <span class="material-symbols-outlined text-3xl">add</span> </div> <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Add New Pet</h3> <p class="text-on-surface-variant text-body-sm text-center max-w-[180px]">Expand your family and keep track of their health</p> <div class="absolute inset-0 bg-gradient-to-tr from-primary-container/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div> </a>
+</div>
+</section>
+<!-- Bottom Highlights Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Health Summary Glassmorphism Style -->
+<div class="lg:col-span-2 bg-surface-container-low/50 backdrop-blur-sm rounded-2xl p-container-padding">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-stack-md flex items-center gap-base">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Vaccine Adherence
+                    </h4>
+<div class="flex flex-col md:flex-row gap-stack-lg">
+<div class="flex-1 flex flex-col justify-center">
+<div class="relative w-32 h-32 mx-auto md:mx-0">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-outline-variant/30" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="36.4" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-on-surface">90%</span>
+</div>
+</div>
+</div>
+<div class="flex-[2] space-y-gutter">
+<div class="space-y-base">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface">Up to Date</span>
+<span class="text-on-surface-variant">Luna, Bella</span>
+</div>
+<div class="w-full bg-outline-variant/20 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full w-[100%]"></div>
+</div>
+</div>
+<div class="space-y-base">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface">Pending Actions</span>
+<span class="text-on-surface-variant">Oliver</span>
+</div>
+<div class="w-full bg-outline-variant/20 rounded-full h-2">
+<div class="bg-error h-2 rounded-full w-[33%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions List -->
+<div class="bg-surface-container-highest rounded-2xl p-container-padding flex flex-col justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-stack-sm">Reminders</h4>
+<ul class="space-y-stack-sm">
+<li class="flex items-center gap-stack-sm p-base bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="p-2 rounded-md bg-secondary-container/20 text-secondary">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div class="flex-grow">
+<p class="text-label-md font-label-md text-on-surface leading-none">Luna's Heartworm</p>
+<p class="text-body-sm text-on-surface-variant">In 2 days</p>
+</div>
+</li>
+<li class="flex items-center gap-stack-sm p-base bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="p-2 rounded-md bg-tertiary-container/20 text-tertiary">
+<span class="material-symbols-outlined">wash</span>
+</div>
+<div class="flex-grow">
+<p class="text-label-md font-label-md text-on-surface leading-none">Bella's Grooming</p>
+<p class="text-body-sm text-on-surface-variant">Tomorrow, 4 PM</p>
+</div>
+</li>
+</ul>
+</div>
+<button class="w-full text-center text-label-md font-label-md text-primary mt-stack-md hover:underline">
+                        View All Schedule
+                    </button>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-md border-t border-outline-variant/10 flex justify-around items-center py-base px-gutter z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="text-[10px] font-label-sm font-bold">Pets</span>
+</a>
+<div class="-mt-8">
+<button class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-label-sm">Schedule</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.pet-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98) translateY(-2px)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1) translateY(-4px)';
+            });
+        });
+
+        // Simple search feedback
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('scale-105');
+                searchInput.parentElement.classList.add('shadow-md');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('scale-105');
+                searchInput.parentElement.classList.remove('shadow-md');
+            });
+        }
+    </script>
+
+
+</body></html>

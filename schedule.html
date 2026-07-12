@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unipet - Schedule & Calendar</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .calendar-grid-wrapper {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border-top: 1px solid rgba(209, 195, 201, 0.2);
+            border-left: 1px solid rgba(209, 195, 201, 0.2);
+        }
+
+        .calendar-header-day {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-outline);
+            padding: 12px 0;
+            background-color: var(--color-surface-container-low);
+            border-right: 1px solid rgba(209, 195, 201, 0.2);
+            border-bottom: 1px solid rgba(209, 195, 201, 0.2);
+        }
+
+        .calendar-day-cell {
+            min-height: 110px;
+            padding: 8px;
+            background-color: var(--color-surface-container-lowest);
+            border-right: 1px solid rgba(209, 195, 201, 0.2);
+            border-bottom: 1px solid rgba(209, 195, 201, 0.2);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .calendar-day-cell:hover {
+            background-color: var(--color-surface-container-low);
+        }
+
+        .calendar-day-cell.inactive {
+            opacity: 0.35;
+            pointer-events: none;
+            background-color: var(--color-surface-container-high);
+        }
+
+        .calendar-day-cell.selected {
+            background-color: rgba(118, 84, 105, 0.08);
+            box-shadow: inset 0 0 0 2px var(--color-primary);
+            border-radius: var(--radius-sm);
+            z-index: 10;
+        }
+
+        .calendar-day-number {
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--color-on-surface);
+        }
+
+        .calendar-day-cell.selected .calendar-day-number {
+            color: var(--color-primary);
+        }
+
+        .calendar-events-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow-y: auto;
+            max-height: 70px;
+        }
+
+        .calendar-event-tag {
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .calendar-event-tag.medical_services {
+            background-color: var(--color-primary-container);
+            color: var(--color-on-primary-container);
+        }
+
+        .calendar-event-tag.content_cut {
+            background-color: var(--color-secondary-container);
+            color: var(--color-on-secondary-container);
+        }
+
+        .calendar-event-tag.walk {
+            background-color: var(--color-tertiary-container);
+            color: var(--color-on-tertiary-container);
+        }
+
+        .agenda-task-card {
+            background-color: var(--color-surface-container-lowest);
+            padding: var(--space-gutter);
+            border-radius: var(--radius-lg);
+            border-left: 5px solid var(--color-outline-variant);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            box-shadow: var(--shadow-level-1);
+            transition: var(--transition-fast);
+        }
+
+        .agenda-task-card:hover {
+            transform: translateX(3px);
+        }
+
+        .agenda-task-card.type-medical_services { border-left-color: var(--color-primary); }
+        .agenda-task-card.type-content_cut { border-left-color: var(--color-secondary); }
+        .agenda-task-card.type-walk { border-left-color: var(--color-tertiary); }
+        .agenda-task-card.urgent { border-left-color: var(--color-error); }
+
+        .agenda-task-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .agenda-task-card.type-medical_services .agenda-task-icon {
+            background-color: var(--color-primary-container);
+            color: var(--color-on-primary-container);
+        }
+
+        .agenda-task-card.type-content_cut .agenda-task-icon {
+            background-color: var(--color-secondary-container);
+            color: var(--color-on-secondary-container);
+        }
+
+        .agenda-task-card.type-walk .agenda-task-icon {
+            background-color: var(--color-tertiary-container);
+            color: var(--color-on-tertiary-container);
+        }
+
+        .schedule-layout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-stack-md);
+        }
+
+        @media (max-width: 992px) {
+            .schedule-layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                </div>
+                <div>
+                    <h1 class="brand-name">unipet</h1>
+                    <p class="brand-sub">Pet Care Management</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pets.html" class="nav-item">
+                    <span class="material-symbols-outlined">pets</span>
+                    <span>Pets</span>
+                </a>
+                <a href="schedule.html" class="nav-item active">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">help</span>
+                    <span>Help</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Search tasks or medications...">
+                </div>
+                <div class="user-profile-menu">
+                    <button class="icon-btn has-notification">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="icon-btn">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-left: 8px;">
+                        <div style="text-align: right; line-height: 1.2;" class="hidden-sm">
+                            <p class="text-label-md" style="font-weight: 700;">คุณสมใจ ใจดี</p>
+                            <p class="text-label-sm text-muted">Pet Owner</p>
+                        </div>
+                        <a href="pets.html" class="user-avatar-link">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeksdOzLLXtBRtIJHsgy3bAnROXxjXWCVbEK8TGD5fR5cQAsqJIzvHFrbZkJaEiDkDMR1uJE2aOQSzsJPlji1kjSEcnk8mDUckNXnb_qjwUlU9xmEo3Y25SqAmmI4M7A--oQMbULLZz6BpuPqBuhCfrn5N8Ea7vDdHJm6gVlg4FBE5xKeP7R9K4XsApxquWanYWM8bGlVPYCUa1Dr7d_VJKyrMx5ywxbfFM1WK8OEQeWCSkBRcVlPeNA" alt="Owner Profile">
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Title and Form Action triggers -->
+            <section style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-gutter);">
+                <div>
+                    <h2 class="text-headline-lg">Schedule</h2>
+                    <p class="text-body-md text-muted" style="margin-top: 4px;">Stay on top of your pets' wellness and appointments.</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary"><span class="material-symbols-outlined">filter_list</span>Filter</button>
+                    <button class="btn btn-primary" onclick="openApptModal()"><span class="material-symbols-outlined">calendar_add_on</span>New Task</button>
+                </div>
+            </section>
+
+            <!-- Grid Layout Calendar and Agenda sidebar -->
+            <div class="schedule-layout-grid">
+                <!-- Left: Full Calendar Grid -->
+                <div class="glass-card" style="padding: var(--space-container-padding);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-stack-md);">
+                        <h3 class="text-headline-sm" style="color: var(--color-primary); display: flex; align-items: center; gap: 6px;">
+                            <span id="calendarMonthYearText">October 2026</span>
+                            <span class="material-symbols-outlined" style="cursor: pointer;">expand_more</span>
+                        </h3>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="icon-btn" onclick="navigateMonth(-1)"><span class="material-symbols-outlined">chevron_left</span></button>
+                            <button class="icon-btn" onclick="navigateMonth(1)"><span class="material-symbols-outlined">chevron_right</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid Wrapper -->
+                    <div class="calendar-grid-wrapper">
+                        <!-- Days of Week -->
+                        <div class="calendar-header-day">MON</div>
+                        <div class="calendar-header-day">TUE</div>
+                        <div class="calendar-header-day">WED</div>
+                        <div class="calendar-header-day">THU</div>
+                        <div class="calendar-header-day">FRI</div>
+                        <div class="calendar-header-day">SAT</div>
+                        <div class="calendar-header-day">SUN</div>
+
+                        <!-- Days Cells are dynamically populated here -->
+                        <div id="calendarDaysGrid" style="display: contents;"></div>
+                    </div>
+                </div>
+
+                <!-- Right: selected day Agenda sidebar details -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                    <div class="glass-card" style="background-color: var(--color-surface-container-high);">
+                        <div style="margin-bottom: var(--space-stack-md);">
+                            <span class="text-label-md" style="color: var(--color-primary); text-transform: uppercase; font-weight: 700;">Day Schedule</span>
+                            <h4 class="text-headline-sm" id="agendaSelectedDayText">Selected Day</h4>
+                        </div>
+
+                        <!-- Agenda task list -->
+                        <div style="display: flex; flex-direction: column; gap: 12px;" id="agendaTasksContainer">
+                            <!-- Injected dynamically -->
+                        </div>
+
+                        <button class="btn btn-outline" style="width: 100%; border-style: dashed; margin-top: var(--space-stack-md); display: flex; justify-content: center; gap: 8px;" onclick="openApptModal()">
+                            <span class="material-symbols-outlined">add_circle</span>
+                            <span>Add task for this day</span>
+                        </button>
+                    </div>
+
+                    <!-- Mini Tips Card -->
+                    <div class="glass-card" style="background: rgba(255, 255, 255, 0.4); border-color: rgba(209, 195, 201, 0.2); padding-bottom: 24px;">
+                        <h4 class="text-label-md" style="color: var(--color-primary); margin-bottom: 6px;">Wellness Tip</h4>
+                        <p class="text-body-sm text-muted">Keep vaccination logs accurate. Missing an annual booster could lower your pet's immunity defenses.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- New Appointment Modal -->
+        <div class="modal-backdrop" id="apptModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="text-headline-sm" style="color: var(--color-primary);">บันทึกการนัดหมายใหม่</h3>
+                    <button class="icon-btn" onclick="closeApptModal()"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <form id="apptForm" onsubmit="handleApptSubmit(event)">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="apptPetId">เลือกสัตว์เลี้ยง *</label>
+                            <select id="apptPetId" class="form-control" required>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="apptTitle">หัวข้อนัดหมาย *</label>
+                            <input type="text" id="apptTitle" class="form-control" placeholder="เช่น ฉีดวัคซีนกระตุ้น, อาบน้ำตัดขน" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apptType">ประเภทบริการ</label>
+                            <select id="apptType" class="form-control">
+                                <option value="medical_services">🩺 ตรวจรักษาสุขภาพ / วัคซีน</option>
+                                <option value="content_cut">✂️ สปา อาบน้ำตัดขน</option>
+                                <option value="walk">🐕 พาเดินเล่น / สันทนาการ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="apptDate">วันที่นัดหมาย *</label>
+                            <input type="date" id="apptDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apptTime">เวลานัดหมาย *</label>
+                            <input type="text" id="apptTime" class="form-control" placeholder="เช่น 09:30 AM, 14:00 PM" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apptLocation">สถานที่ / รายละเอียดเพิ่มเติม</label>
+                            <input type="text" id="apptLocation" class="form-control" placeholder="เช่น โรงพยาบาลสัตว์นนทบุรี, ร้านขนสวยงาม">
+                        </div>
+                        <div class="form-group">
+                            <label for="apptSeverity">ระดับความสำคัญ</label>
+                            <select id="apptSeverity" class="form-control">
+                                <option value="normal">ปกติ (Normal)</option>
+                                <option value="urgent">เร่งด่วน (Urgent)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeApptModal()">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกนัดหมาย</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Home</span>
+            </a>
+            <a href="pets.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">pets</span>
+                <span>Pets</span>
+            </a>
+            <div class="mobile-fab-placeholder">
+                <a href="add-pet.html" class="mobile-fab">
+                    <span class="material-symbols-outlined">add</span>
+                </a>
+            </div>
+            <a href="schedule.html" class="mobile-nav-item active">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                <span>Schedule</span>
+            </a>
+            <a href="#" class="mobile-nav-item" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Core Database Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        let currentYear, currentMonth;
+        let selectedDateStr = ""; // YYYY-MM-DD format
+
+        document.addEventListener("DOMContentLoaded", function() {
+            checkAuthRedirect();
+
+            // Set current calendar date
+            const today = new Date();
+            currentYear = today.getFullYear();
+            currentMonth = today.getMonth(); // 0-indexed
+
+            // Pre-select today
+            selectedDateStr = today.toISOString().split('T')[0];
+
+            // Check if redirect with preselected pet
+            const urlParams = new URLSearchParams(window.location.search);
+            const prePetId = urlParams.get('petId');
+            if (prePetId) {
+                // Keep preselected pet and open modal
+                setTimeout(() => {
+                    openApptModal(prePetId);
+                }, 300);
+            }
+
+            renderCalendar();
+            renderAgenda();
+            populatePetsDropdown();
+        });
+
+        function populatePetsDropdown() {
+            const select = document.getElementById("apptPetId");
+            select.innerHTML = "";
+            const pets = getPets();
+            pets.forEach(pet => {
+                const opt = document.createElement("option");
+                opt.value = pet.id;
+                opt.textContent = pet.name;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById("calendarDaysGrid");
+            grid.innerHTML = "";
+
+            const monthsThai = [
+                "January", "February", "March", "April", "May", "June", 
+                "July", "August", "September", "October", "November", "December"
+            ];
+            
+            document.getElementById("calendarMonthYearText").textContent = `${monthsThai[currentMonth]} ${currentYear}`;
+
+            // First day of current month
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            // Day of week of the first day (0 = Sun, 1 = Mon... 6 = Sat)
+            let startDayIndex = firstDay.getDay(); 
+            // Translate starting day index (Mon-Sun)
+            // If Sun (0), becomes index 6. If Mon (1), becomes index 0...
+            startDayIndex = startDayIndex === 0 ? 6 : startDayIndex - 1;
+
+            // Total days in current month
+            const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            // Total days in previous month
+            const prevTotalDays = new Date(currentYear, currentMonth, 0).getDate();
+
+            const appointments = getAppointments();
+
+            // 1. Render previous month cells (disabled/inactive style)
+            for (let i = startDayIndex - 1; i >= 0; i--) {
+                const dayNum = prevTotalDays - i;
+                const cell = document.createElement("div");
+                cell.className = "calendar-day-cell inactive";
+                cell.innerHTML = `<span class="calendar-day-number">${dayNum}</span>`;
+                grid.appendChild(cell);
+            }
+
+            // 2. Render current month cells
+            for (let day = 1; day <= totalDays; day++) {
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                const cell = document.createElement("div");
+                cell.className = "calendar-day-cell";
+                if (dateStr === selectedDateStr) {
+                    cell.classList.add("selected");
+                }
+                
+                // Click handler to select day
+                cell.onclick = () => selectDay(dateStr);
+
+                // Add day number
+                cell.innerHTML = `<span class="calendar-day-number">${day}</span>`;
+
+                // Add appointments highlights
+                const dayApps = appointments.filter(a => a.date === dateStr);
+                if (dayApps.length > 0) {
+                    const eventContainer = document.createElement("div");
+                    eventContainer.className = "calendar-events-container";
+                    
+                    dayApps.slice(0, 2).forEach(app => {
+                        const tag = document.createElement("span");
+                        tag.className = `calendar-event-tag ${app.type}`;
+                        tag.textContent = `${app.petName}: ${app.title}`;
+                        eventContainer.appendChild(tag);
+                    });
+
+                    if (dayApps.length > 2) {
+                        const more = document.createElement("span");
+                        more.style.fontSize = "9px";
+                        more.style.fontWeight = "bold";
+                        more.style.color = "var(--color-primary)";
+                        more.textContent = `+ ${dayApps.length - 2} more`;
+                        eventContainer.appendChild(more);
+                    }
+                    
+                    cell.appendChild(eventContainer);
+                }
+
+                grid.appendChild(cell);
+            }
+
+            // 3. Render next month padding cells to complete the calendar lines
+            const totalCellsRendered = startDayIndex + totalDays;
+            const remainingGridCells = 42 - totalCellsRendered; // standard calendar grid size
+            
+            for (let day = 1; day <= remainingGridCells; day++) {
+                const cell = document.createElement("div");
+                cell.className = "calendar-day-cell inactive";
+                cell.innerHTML = `<span class="calendar-day-number">${day}</span>`;
+                grid.appendChild(cell);
+            }
+        }
+
+        function navigateMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        }
+
+        function selectDay(dateStr) {
+            selectedDateStr = dateStr;
+            renderCalendar();
+            renderAgenda();
+        }
+
+        function renderAgenda() {
+            // Update selected title
+            const dateObj = new Date(selectedDateStr);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById("agendaSelectedDayText").textContent = dateObj.toLocaleDateString("en-US", options);
+
+            const container = document.getElementById("agendaTasksContainer");
+            container.innerHTML = "";
+
+            const appointments = getAppointments();
+            const dayApps = appointments.filter(a => a.date === selectedDateStr);
+
+            if (dayApps.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 24px; color: var(--color-outline);">
+                        <span class="material-symbols-outlined" style="font-size: 2.5rem; margin-bottom: 8px;">event_busy</span>
+                        <p class="text-body-sm">No tasks scheduled for today.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            dayApps.forEach(app => {
+                let icon = "medical_services";
+                if (app.type === "content_cut") icon = "content_cut";
+                else if (app.type === "walk") icon = "check_circle";
+
+                const isUrgent = app.severity === "urgent";
+
+                const card = document.createElement("div");
+                card.className = `agenda-task-card type-${app.type} ${isUrgent ? 'urgent' : ''}`;
+                card.innerHTML = `
+                    <div class="agenda-task-icon">
+                        <span class="material-symbols-outlined">${icon}</span>
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <h5 class="text-label-md">${app.title} (${app.petName})</h5>
+                            ${isUrgent ? '<span class="status-chip due" style="font-size: 8px; padding: 1px 6px;">Urgent</span>' : ''}
+                        </div>
+                        <p class="text-body-sm text-muted" style="margin-top: 2px;">${app.time} • ${app.location || 'No details'}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Modal appointment actions
+        function openApptModal(petId = "") {
+            document.getElementById("apptDate").value = selectedDateStr;
+            
+            if (petId) {
+                document.getElementById("apptPetId").value = petId;
+            }
+
+            document.getElementById("apptModal").classList.add("show");
+        }
+
+        function closeApptModal() {
+            document.getElementById("apptModal").classList.remove("show");
+            document.getElementById("apptForm").reset();
+        }
+
+        function handleApptSubmit(event) {
+            event.preventDefault();
+
+            const petId = document.getElementById("apptPetId").value;
+            const title = document.getElementById("apptTitle").value.trim();
+            const type = document.getElementById("apptType").value;
+            const date = document.getElementById("apptDate").value;
+            const time = document.getElementById("apptTime").value.trim();
+            const location = document.getElementById("apptLocation").value.trim();
+            const severity = document.getElementById("apptSeverity").value;
+
+            const newApp = {
+                petId: petId,
+                title: title,
+                type: type,
+                date: date,
+                time: time,
+                location: location,
+                severity: severity
+            };
+
+            addAppointment(newApp);
+            
+            // Re-render
+            closeApptModal();
+            renderCalendar();
+            renderAgenda();
+        }
+    </script>
+</body>
+</html>

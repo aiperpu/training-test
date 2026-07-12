@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Pet | Unipet</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-stack-md);
+        }
+
+        .avatar-upload-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-surface-container-lowest);
+            border-radius: var(--radius-xl);
+            padding: var(--space-container-padding);
+            box-shadow: var(--shadow-level-1);
+            border: 1px solid rgba(209, 195, 201, 0.1);
+            text-align: center;
+        }
+
+        .avatar-preview-box {
+            width: 160px;
+            height: 160px;
+            border-radius: var(--radius-full);
+            background-color: var(--color-primary-container);
+            border: 4px solid var(--color-surface-container-lowest);
+            box-shadow: var(--shadow-level-1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: var(--space-gutter);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .avatar-preview-box:hover {
+            transform: scale(1.03);
+        }
+
+        .avatar-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-preview-box .upload-icon {
+            font-size: 4rem;
+            color: rgba(120, 86, 107, 0.4);
+        }
+
+        .avatar-preview-box input[type="file"] {
+            display: none;
+        }
+
+        .avatar-edit-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 36px;
+            height: 36px;
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-surface-container-lowest);
+            box-shadow: var(--shadow-level-1);
+        }
+
+        .dropzone-label {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 2px dashed var(--color-outline-variant);
+            color: var(--color-secondary);
+            font-weight: 600;
+            background-color: rgba(193, 220, 255, 0.1);
+            margin-top: var(--space-gutter);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .dropzone-label:hover {
+            background-color: rgba(193, 220, 255, 0.2);
+            border-color: var(--color-secondary);
+        }
+
+        .toggle-switch-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-gutter);
+            background-color: rgba(73, 83, 188, 0.08);
+            border: 1px solid rgba(73, 83, 188, 0.2);
+            border-radius: var(--radius-lg);
+            margin-top: var(--space-stack-md);
+        }
+
+        /* Toggle switch styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-outline-variant);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--color-tertiary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        @media (max-width: 992px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                </div>
+                <div>
+                    <h1 class="brand-name">unipet</h1>
+                    <p class="brand-sub">Pet Care Management</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pets.html" class="nav-item active">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                    <span>Pets</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">help</span>
+                    <span>Help</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <a href="pets.html" class="icon-btn" style="color: var(--color-primary);"><span class="material-symbols-outlined">arrow_back</span></a>
+                    <nav class="hidden-sm" style="font-size: 0.8125rem; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+                        <a href="dashboard.html" style="color: var(--color-on-surface-variant); text-decoration: none;">Dashboard</a>
+                        <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                        <a href="pets.html" style="color: var(--color-on-surface-variant); text-decoration: none;">Pets</a>
+                        <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                        <span style="color: var(--color-primary); font-weight: 700;">ลงทะเบียนสัตว์เลี้ยงใหม่</span>
+                    </nav>
+                </div>
+                <div class="user-profile-menu">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="text-align: right; line-height: 1.2;" class="hidden-sm">
+                            <p class="text-label-md" style="font-weight: 700;">คุณสมใจ ใจดี</p>
+                            <p class="text-label-sm text-muted">Pet Owner</p>
+                        </div>
+                        <a href="pets.html" class="user-avatar-link">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeksdOzLLXtBRtIJHsgy3bAnROXxjXWCVbEK8TGD5fR5cQAsqJIzvHFrbZkJaEiDkDMR1uJE2aOQSzsJPlji1kjSEcnk8mDUckNXnb_qjwUlU9xmEo3Y25SqAmmI4M7A--oQMbULLZz6BpuPqBuhCfrn5N8Ea7vDdHJm6gVlg4FBE5xKeP7R9K4XsApxquWanYWM8bGlVPYCUa1Dr7d_VJKyrMx5ywxbfFM1WK8OEQeWCSkBRcVlPeNA" alt="Owner Profile">
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Title and Form Action triggers -->
+            <section style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-gutter);">
+                <div>
+                    <h2 class="text-headline-md">ลงทะเบียนสัตว์เลี้ยงใหม่</h2>
+                    <p class="text-body-md text-muted" style="margin-top: 4px;">กรอกข้อมูลเพื่อเริ่มต้นการดูแลสัตว์เลี้ยงของคุณอย่างเป็นระบบ</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <a href="pets.html" class="btn btn-outline">ยกเลิก</a>
+                    <button type="button" class="btn btn-primary" onclick="submitPetForm()">
+                        <span class="material-symbols-outlined">save</span>
+                        <span>บันทึกข้อมูลสัตว์เลี้ยง</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Bento Grid Form Content -->
+            <form id="petForm" onsubmit="handlePetSubmit(event)">
+                <div class="form-grid">
+                    <!-- Left Bento Panel: Avatar & Owner Info -->
+                    <div style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                        <div class="avatar-upload-zone">
+                            <div class="avatar-preview-box" onclick="triggerFileInput()">
+                                <span class="material-symbols-outlined upload-icon" id="placeholderIcon">add_a_photo</span>
+                                <img id="previewImage" style="display: none;" alt="Preview">
+                                <div class="avatar-edit-badge">
+                                    <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+                                </div>
+                                <input type="file" id="petAvatarFile" accept="image/*" onchange="previewFile()">
+                            </div>
+                            <h3 class="text-headline-sm">รูปโปรไฟล์</h3>
+                            <p class="text-body-sm text-muted" style="margin-top: 4px;">อัปโหลดรูปภาพที่ชัดเจนเพื่อให้ง่ายต่อการระบุตัวตนของสัตว์เลี้ยง</p>
+                            <label for="petAvatarFile" class="dropzone-label">อัปโหลดไฟล์รูปภาพ</label>
+                        </div>
+
+                        <!-- Predetermined Owner Info -->
+                        <div class="glass-card">
+                            <h4 class="text-label-md" style="color: var(--color-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                <span class="material-symbols-outlined">person</span>
+                                ข้อมูลเจ้าของ (ระบบกรอกให้อัตโนมัติ)
+                            </h4>
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <div style="background-color: var(--color-surface-container-low); padding: 12px; border-radius: var(--radius-md);">
+                                    <p class="text-label-sm text-muted" style="text-transform: uppercase; font-weight: 700;">ชื่อผู้รับผิดชอบ</p>
+                                    <p class="text-body-md" style="font-weight: 600;">คุณสมใจ ใจดี</p>
+                                </div>
+                                <div style="background-color: var(--color-surface-container-low); padding: 12px; border-radius: var(--radius-md);">
+                                    <p class="text-label-sm text-muted" style="text-transform: uppercase; font-weight: 700;">เบอร์โทรศัพท์</p>
+                                    <p class="text-body-md" style="font-weight: 600;">081-234-XXXX</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Bento Panel: Fields -->
+                    <div class="glass-card" style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                        <h3 class="text-headline-sm" style="color: var(--color-primary); border-bottom: 1px solid rgba(209, 195, 201, 0.2); padding-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">info</span>
+                            ข้อมูลทั่วไป
+                        </h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gutter);">
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label for="petName">ชื่อสัตว์เลี้ยง *</label>
+                                <input type="text" id="petName" class="form-control" placeholder="ระบุชื่อ (เช่น ถุงเงิน, มะลิ)" required>
+                            </div>
+
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label>ประเภทสัตว์เลี้ยง *</label>
+                                <div class="radio-card-group">
+                                    <label class="radio-card">
+                                        <input type="radio" name="species" value="dog" checked>
+                                        <div class="radio-card-content">
+                                            <span class="material-symbols-outlined">5g</span>
+                                            <span>สุนัข</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="species" value="cat">
+                                        <div class="radio-card-content">
+                                            <span class="material-symbols-outlined">cast</span>
+                                            <span>แมว</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="species" value="other">
+                                        <div class="radio-card-content">
+                                            <span class="material-symbols-outlined">potted_plant</span>
+                                            <span>อื่นๆ</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="petBreed">สายพันธุ์</label>
+                                <input type="text" id="petBreed" class="form-control" placeholder="ระบุสายพันธุ์">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="petGender">เพศ</label>
+                                <select id="petGender" class="form-control">
+                                    <option value="unspecified">ไม่ระบุ</option>
+                                    <option value="male">ผู้</option>
+                                    <option value="female">เมีย</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="petBirthday">วันเกิด / อายุประมาณการ</label>
+                                <input type="date" id="petBirthday" class="form-control">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="petWeight">น้ำหนัก (กก.)</label>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="number" id="petWeight" class="form-control" placeholder="0.0" step="0.1" min="0">
+                                    <span class="text-label-md" style="font-weight: 700; color: var(--color-on-surface-variant);">กก.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medical info -->
+                        <h3 class="text-headline-sm" style="color: var(--color-tertiary); border-bottom: 1px solid rgba(209, 195, 201, 0.2); padding-top: 12px; padding-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+                            ประวัติสุขภาพ (เบื้องต้น)
+                        </h3>
+
+                        <div class="form-group">
+                            <label for="petAllergies">อาการแพ้ที่ควรระวัง</label>
+                            <textarea id="petAllergies" class="form-control" placeholder="ระบุอาการแพ้อาหาร ยา หรือสารเคมี (หากไม่มีให้เว้นว่าง)" rows="2"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="petConditions">โรคประจำตัวหรือปัญหาสุขภาพเดิม</label>
+                            <textarea id="petConditions" class="form-control" placeholder="รายละเอียดเกี่ยวกับการรักษาปัจจุบันหรือโรคประจำตัว" rows="3"></textarea>
+                        </div>
+
+                        <div class="toggle-switch-card">
+                            <div style="flex-grow: 1; padding-right: var(--space-gutter);">
+                                <h4 class="text-label-md" style="color: var(--color-tertiary);">เปิดใช้งานการแจ้งเตือนวัคซีนอัตโนมัติ</h4>
+                                <p class="text-label-sm text-muted" style="margin-top: 2px;">ระบบจะแจ้งเตือนคุณเมื่อถึงกำหนดฉีดวัคซีนตามเกณฑ์อายุ</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="autoReminders" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <!-- Mobile Controls Bottom block -->
+        <div style="display: none; padding: var(--space-gutter); background-color: var(--color-surface-container-lowest); border-top: 1px solid var(--color-outline-variant); position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;" class="show-mobile-flex">
+            <a href="pets.html" class="btn btn-outline" style="flex: 1;">ยกเลิก</a>
+            <button type="button" class="btn btn-primary" style="flex: 1;" onclick="submitPetForm()">บันทึก</button>
+        </div>
+    </div>
+
+    <!-- Core Database Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        let base64Avatar = "";
+
+        document.addEventListener("DOMContentLoaded", function() {
+            checkAuthRedirect();
+        });
+
+        function triggerFileInput() {
+            document.getElementById("petAvatarFile").click();
+        }
+
+        function previewFile() {
+            const preview = document.getElementById("previewImage");
+            const file = document.getElementById("petAvatarFile").files[0];
+            const placeholder = document.getElementById("placeholderIcon");
+            const reader = new FileReader();
+
+            reader.addEventListener("load", function () {
+                // convert image file to base64 string
+                base64Avatar = reader.result;
+                preview.src = base64Avatar;
+                preview.style.display = "block";
+                placeholder.style.display = "none";
+            }, false);
+
+            if (file) {
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function submitPetForm() {
+            // Trigger form validation and submission
+            document.getElementById("petForm").dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+
+        function handlePetSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("petName").value.trim();
+            const breed = document.getElementById("petBreed").value.trim() || "ไม่ระบุ";
+            const gender = document.getElementById("petGender").value;
+            const birthday = document.getElementById("petBirthday").value;
+            const weightVal = document.getElementById("petWeight").value;
+            const weight = weightVal ? parseFloat(weightVal) : 0;
+            const healthNotes = document.getElementById("petConditions").value.trim();
+            const allergies = document.getElementById("petAllergies").value.trim();
+            
+            // Get species
+            const speciesElement = document.querySelector('input[name="species"]:checked');
+            const species = speciesElement ? speciesElement.value : "dog";
+
+            // Calculate age string from birthday
+            let age = "ไม่ระบุ";
+            if (birthday) {
+                const birthDate = new Date(birthday);
+                const today = new Date();
+                let years = today.getFullYear() - birthDate.getFullYear();
+                let months = today.getMonth() - birthDate.getMonth();
+                if (months < 0 || (months === 0 && today.getDate() < birthDate.getDate())) {
+                    years--;
+                    months += 12;
+                }
+                
+                if (years > 0) {
+                    age = `${years} ปี` + (months > 0 ? ` ${months} เดือน` : "");
+                } else if (months > 0) {
+                    age = `${months} เดือน`;
+                } else {
+                    age = "ต่ำกว่า 1 เดือน";
+                }
+            }
+
+            // Create vaccine list if auto-reminders are turned on
+            const autoReminders = document.getElementById("autoReminders").checked;
+            let vaccines = [];
+            if (autoReminders) {
+                vaccines = [
+                    { id: "v-" + Date.now() + "-1", name: "วัคซีนรวม 5 โรค (DHPP)", date: "", nextDate: getFutureDate(30), status: "Upcoming" },
+                    { id: "v-" + Date.now() + "-2", name: "วัคซีนโรคพิษสุนัขบ้า (Rabies)", date: "", nextDate: getFutureDate(60), status: "Upcoming" }
+                ];
+            }
+
+            const newPet = {
+                name: name,
+                species: species,
+                breed: breed,
+                gender: gender,
+                age: age,
+                birthday: birthday,
+                weight: weight,
+                status: "Healthy",
+                image: base64Avatar || null, // app.js handles default images if null
+                healthNotes: healthNotes ? `Allergies: ${allergies || 'None'}. Notes: ${healthNotes}` : (allergies ? `Allergies: ${allergies}` : "Healthy"),
+                vaccines: vaccines,
+                weightHistory: [
+                    { date: "Current", value: weight }
+                ]
+            };
+
+            savePet(newPet);
+            
+            // Redirect to pets listing
+            window.location.href = "pets.html";
+        }
+
+        function getFutureDate(daysAhead) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysAhead);
+            return date.toISOString().split('T')[0];
+        }
+    </script>
+</body>
+</html>

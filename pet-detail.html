@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดสุขภาพสัตว์เลี้ยง - Unipet</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-stack-md);
+        }
+
+        .pet-hero-card {
+            background-color: var(--color-surface-container-lowest);
+            border-radius: var(--radius-xl);
+            padding: var(--space-container-padding);
+            box-shadow: var(--shadow-level-1);
+            display: flex;
+            align-items: center;
+            gap: var(--space-stack-md);
+            border: 1px solid rgba(209, 195, 201, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            background-color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: var(--space-gutter);
+            border: 1px solid rgba(209, 195, 201, 0.2);
+            box-shadow: var(--shadow-level-1);
+            margin-bottom: var(--space-stack-md);
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: 220px;
+            overflow: visible;
+        }
+
+        .chart-dot {
+            fill: var(--color-primary);
+            stroke: #ffffff;
+            stroke-width: 2.5px;
+            cursor: pointer;
+            transition: r 0.2s;
+        }
+
+        .chart-dot:hover {
+            r: 7px;
+        }
+
+        .action-button-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quick-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px var(--space-gutter);
+            border-radius: var(--radius-md);
+            background-color: var(--color-surface-container-low);
+            text-decoration: none;
+            color: var(--color-on-surface);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            border: 1px solid transparent;
+            transition: var(--transition-fast);
+        }
+
+        .quick-action-row:hover {
+            background-color: var(--color-primary-container);
+            color: var(--color-primary);
+            border-color: rgba(118, 84, 105, 0.2);
+        }
+
+        .quick-action-row .material-symbols-outlined:first-child {
+            color: var(--color-primary);
+        }
+
+        .quick-action-row:hover .material-symbols-outlined:first-child {
+            color: var(--color-primary);
+        }
+
+        .quick-action-row .chevron {
+            color: var(--color-outline);
+        }
+
+        .weight-log-form {
+            display: flex;
+            gap: 10px;
+            margin-top: var(--space-gutter);
+            padding-top: var(--space-gutter);
+            border-top: 1px dashed var(--color-outline-variant);
+        }
+
+        @media (max-width: 992px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .pet-hero-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                </div>
+                <div>
+                    <h1 class="brand-name">unipet</h1>
+                    <p class="brand-sub">Pet Care Management</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pets.html" class="nav-item active">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                    <span>Pets</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">help</span>
+                    <span>Help</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <a href="pets.html" class="icon-btn" style="color: var(--color-primary);"><span class="material-symbols-outlined">arrow_back</span></a>
+                    <nav class="hidden-sm" style="font-size: 0.8125rem; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+                        <a href="dashboard.html" style="color: var(--color-on-surface-variant); text-decoration: none;">Dashboard</a>
+                        <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                        <a href="pets.html" style="color: var(--color-on-surface-variant); text-decoration: none;">Pets</a>
+                        <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                        <span style="color: var(--color-primary); font-weight: 700;">รายละเอียดประวัติสุขภาพ</span>
+                    </nav>
+                </div>
+                <div class="user-profile-menu">
+                    <button class="icon-btn has-notification">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="icon-btn">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-left: 8px;">
+                        <div style="text-align: right; line-height: 1.2;" class="hidden-sm">
+                            <p class="text-label-md" style="font-weight: 700;">คุณสมใจ ใจดี</p>
+                            <p class="text-label-sm text-muted">Pet Owner</p>
+                        </div>
+                        <a href="pets.html" class="user-avatar-link">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeksdOzLLXtBRtIJHsgy3bAnROXxjXWCVbEK8TGD5fR5cQAsqJIzvHFrbZkJaEiDkDMR1uJE2aOQSzsJPlji1kjSEcnk8mDUckNXnb_qjwUlU9xmEo3Y25SqAmmI4M7A--oQMbULLZz6BpuPqBuhCfrn5N8Ea7vDdHJm6gVlg4FBE5xKeP7R9K4XsApxquWanYWM8bGlVPYCUa1Dr7d_VJKyrMx5ywxbfFM1WK8OEQeWCSkBRcVlPeNA" alt="Owner Profile">
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Layout Details Split -->
+            <div class="details-grid">
+                <!-- Left Main Section: Pet Info Header, Growth Graph, Vaccine Table -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                    <!-- Pet Hero Card -->
+                    <div class="pet-hero-card" id="petHeroCard">
+                        <!-- Filled dynamically -->
+                    </div>
+
+                    <!-- Growth Weight Chart Card -->
+                    <div class="chart-container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-gutter);">
+                            <div>
+                                <h3 class="text-headline-sm">กราฟการเจริญเติบโต</h3>
+                                <p class="text-body-sm text-muted">บันทึกน้ำหนักสะสมของสัตว์เลี้ยง (หน่วย: กก.)</p>
+                            </div>
+                            <span class="status-chip healthy">กิโลกรัม (kg)</span>
+                        </div>
+                        <!-- SVG Growth Chart -->
+                        <div style="margin: 20px 0;">
+                            <svg class="chart-svg" id="growthChartSvg" viewBox="0 0 600 220">
+                                <!-- Chart grid, paths, dots dynamically calculated and drawn by JS -->
+                            </svg>
+                        </div>
+
+                        <!-- Add weight entry form -->
+                        <form id="weightForm" class="weight-log-form" onsubmit="handleAddWeight(event)">
+                            <div style="display: flex; align-items: center; gap: 8px; flex-grow: 1;">
+                                <span class="material-symbols-outlined" style="color: var(--color-outline);">monitor_weight</span>
+                                <input type="number" id="newWeight" class="form-control" placeholder="บันทึกน้ำหนักเพิ่ม (กก.)" step="0.1" required style="padding: 10px;">
+                                <input type="text" id="newWeightMonth" class="form-control" placeholder="เดือน (เช่น พ.ค., ส.ค.)" required style="width: 130px; padding: 10px;">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 20px;">บันทึกน้ำหนัก</button>
+                        </form>
+                    </div>
+
+                    <!-- Vaccine Log Table -->
+                    <div class="glass-card" style="padding: 0; overflow: hidden;">
+                        <div style="padding: var(--space-container-padding); border-bottom: 1px solid rgba(209, 195, 201, 0.2); display: flex; justify-content: space-between; align-items: center;">
+                            <h3 class="text-headline-sm">ประวัติการรับวัคซีน</h3>
+                            <button class="btn btn-secondary" onclick="openVaccineModal()" style="padding: 6px 16px; font-size: 0.8125rem;">เพิ่มรายการวัคซีน</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="medical-table">
+                                <thead>
+                                    <tr>
+                                        <th>รายการวัคซีน</th>
+                                        <th>วันที่ได้รับ</th>
+                                        <th>วันนัดครั้งถัดไป</th>
+                                        <th>สถานะ</th>
+                                        <th>การจัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vaccinesTableBody">
+                                    <!-- Filled dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar Section: Action Shortcuts & Basic Notes -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                    <div class="glass-card">
+                        <h3 class="text-headline-sm" style="margin-bottom: var(--space-gutter);">การจัดการด่วน</h3>
+                        <div class="action-button-list">
+                            <a href="#" class="quick-action-row" onclick="openVaccineModal(); return false;">
+                                <span style="display: flex; align-items: center; gap: 10px;">
+                                    <span class="material-symbols-outlined">vaccines</span>
+                                    <span>บันทึกวัคซีนใหม่</span>
+                                </span>
+                                <span class="material-symbols-outlined chevron">chevron_right</span>
+                            </a>
+                            <a href="schedule.html" class="quick-action-row" id="doctorApptLink">
+                                <span style="display: flex; align-items: center; gap: 10px;">
+                                    <span class="material-symbols-outlined">medical_services</span>
+                                    <span>นัดหมายสัตวแพทย์</span>
+                                </span>
+                                <span class="material-symbols-outlined chevron">chevron_right</span>
+                            </a>
+                            <a href="#" class="quick-action-row" onclick="exportMedicalRecords(); return false;">
+                                <span style="display: flex; align-items: center; gap: 10px;">
+                                    <span class="material-symbols-outlined">description</span>
+                                    <span>ส่งออกประวัติสุขภาพ</span>
+                                </span>
+                                <span class="material-symbols-outlined chevron">chevron_right</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Health details metadata -->
+                    <div class="glass-card" style="display: flex; flex-direction: column; gap: 12px;">
+                        <h4 class="text-label-md" style="color: var(--color-primary); margin-bottom: 6px;">ประวัติสุขภาพเบื้องต้น</h4>
+                        <div id="petHealthNotesContainer" style="background-color: var(--color-surface-container-low); padding: var(--space-gutter); border-radius: var(--radius-md); font-size: 0.875rem;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Vaccine Modal -->
+        <div class="modal-backdrop" id="vaccineModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="text-headline-sm" style="color: var(--color-primary);">บันทึกข้อมูลวัคซีน</h3>
+                    <button class="icon-btn" onclick="closeVaccineModal()"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <form id="vaccineForm" onsubmit="handleVaccineSubmit(event)">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="vacName">ชื่อวัคซีน *</label>
+                            <input type="text" id="vacName" class="form-control" placeholder="ระบุประเภทวัคซีน (เช่น Rabies, Distemper)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vacDate">วันที่ฉีดวัคซีน</label>
+                            <input type="date" id="vacDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="vacNextDate">วันกำหนดนัดครั้งถัดไป</label>
+                            <input type="date" id="vacNextDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="vacStatus">สถานะ</label>
+                            <select id="vacStatus" class="form-control">
+                                <option value="Completed">Completed (ได้รับแล้ว)</option>
+                                <option value="Upcoming">Upcoming (กำลังมาถึง)</option>
+                                <option value="Overdue">Overdue (เลยกำหนดเวลา)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeVaccineModal()">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกประวัติ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Home</span>
+            </a>
+            <a href="pets.html" class="mobile-nav-item active">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                <span>Pets</span>
+            </a>
+            <div class="mobile-fab-placeholder">
+                <a href="add-pet.html" class="mobile-fab">
+                    <span class="material-symbols-outlined">add</span>
+                </a>
+            </div>
+            <a href="schedule.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>Schedule</span>
+            </a>
+            <a href="#" class="mobile-nav-item" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Core Database Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        let currentPetId = "";
+
+        document.addEventListener("DOMContentLoaded", function() {
+            checkAuthRedirect();
+
+            // Get pet ID from parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            currentPetId = urlParams.get('id');
+
+            if (!currentPetId) {
+                // fallback to first pet
+                const pets = getPets();
+                if (pets.length > 0) {
+                    currentPetId = pets[0].id;
+                } else {
+                    window.location.href = "pets.html";
+                    return;
+                }
+            }
+
+            loadPetDetails();
+        });
+
+        function loadPetDetails() {
+            const pet = getPet(currentPetId);
+            if (!pet) {
+                window.location.href = "pets.html";
+                return;
+            }
+
+            // Fill header link for scheduling
+            document.getElementById("doctorApptLink").href = `schedule.html?petId=${pet.id}`;
+
+            // Render Hero card
+            const statusClass = pet.status.toLowerCase().replace(" ", "-");
+            let statusText = pet.status;
+            if (pet.status === "Healthy") statusText = "สุขภาพดี";
+            else if (pet.status === "Check-up Due") statusText = "ถึงกำหนดตรวจ";
+            else if (pet.status === "In Treatment") statusText = "อยู่ระหว่างการรักษา";
+
+            const genderChar = pet.gender === "female" ? "เพศเมีย" : (pet.gender === "male" ? "เพศผู้" : "ไม่ระบุเพศ");
+
+            const heroContainer = document.getElementById("petHeroCard");
+            heroContainer.innerHTML = `
+                <div style="position: relative;">
+                    <img src="${pet.image}" class="pet-avatar" style="width: 120px; height: 120px; border-radius: var(--radius-full); object-fit: cover;" alt="${pet.name}">
+                    <div style="position: absolute; bottom: 4px; right: 4px; width: 22px; height: 22px; border-radius: var(--radius-full); border: 3px solid white; background-color: ${pet.status === 'Healthy' ? '#4caf50' : (pet.status === 'Check-up Due' ? '#f44336' : '#ff9800')}"></div>
+                </div>
+                <div style="flex-grow: 1;">
+                    <div style="display: flex; align-items: center; gap: var(--space-gutter); flex-wrap: wrap;">
+                        <h2 class="text-headline-lg">${pet.name}</h2>
+                        <span class="status-chip ${statusClass}">${statusText}</span>
+                    </div>
+                    <p class="text-body-lg text-muted" style="margin-top: 4px;">${pet.breed} • ${genderChar} • ${pet.age}</p>
+                    <div style="display: flex; gap: var(--space-gutter); margin-top: var(--space-gutter); flex-wrap: wrap;">
+                        <div style="background-color: var(--color-secondary-container); padding: 8px 16px; border-radius: var(--radius-md); text-align: center;">
+                            <p style="font-size: 0.75rem; color: var(--color-on-secondary-container);">น้ำหนัก</p>
+                            <p style="font-size: 1.125rem; font-weight: 700;">${pet.weight} กก.</p>
+                        </div>
+                        <div style="background-color: var(--color-primary-container); padding: 8px 16px; border-radius: var(--radius-md); text-align: center;">
+                            <p style="font-size: 0.75rem; color: var(--color-on-primary-container);">ประวัติวัคซีน</p>
+                            <p style="font-size: 1.125rem; font-weight: 700;">${pet.vaccines ? pet.vaccines.filter(v => v.status === 'Completed').length : 0} รายการ</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Render health notes
+            const notesContainer = document.getElementById("petHealthNotesContainer");
+            notesContainer.textContent = pet.healthNotes || "ไม่ระบุข้อมูลประวัติสุขภาพเบื้องต้น";
+
+            // Draw SVG growth chart
+            drawGrowthChart(pet.weightHistory);
+
+            // Render vaccines table
+            renderVaccines(pet.vaccines);
+        }
+
+        function renderVaccines(vaccines) {
+            const tableBody = document.getElementById("vaccinesTableBody");
+            tableBody.innerHTML = "";
+
+            if (!vaccines || vaccines.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--color-outline);">ไม่มีข้อมูลการรับวัคซีน</td></tr>`;
+                return;
+            }
+
+            vaccines.forEach(vac => {
+                const statusClass = vac.status.toLowerCase();
+                let statusBadgeText = vac.status;
+                if (vac.status === "Completed") statusBadgeText = "ได้รับแล้ว";
+                else if (vac.status === "Upcoming") statusBadgeText = "กำหนดการ";
+                else if (vac.status === "Overdue") statusBadgeText = "เลยกำหนด";
+
+                const dateText = vac.date ? new Date(vac.date).toLocaleDateString("th-TH", { year: 'numeric', month: 'short', day: 'numeric' }) : "-";
+                const nextDateText = vac.nextDate ? new Date(vac.nextDate).toLocaleDateString("th-TH", { year: 'numeric', month: 'short', day: 'numeric' }) : "-";
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td style="font-weight: 600;">${vac.name}</td>
+                    <td>${dateText}</td>
+                    <td>${nextDateText}</td>
+                    <td><span class="status-chip ${statusClass === 'completed' ? 'healthy' : (statusClass === 'overdue' ? 'due' : 'treatment')}">${statusBadgeText}</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="toggleVaccineStatus('${vac.id}')">
+                            ${vac.status === 'Completed' ? 'มาร์กยังไม่เสร็จ' : 'มาร์กฉีดแล้ว'}
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // SVG growth chart calculation & drawing
+        function drawGrowthChart(history) {
+            const svg = document.getElementById("growthChartSvg");
+            // Clear prior SVG nodes (except defaults if any)
+            svg.innerHTML = "";
+
+            if (!history || history.length === 0) {
+                svg.innerHTML = `<text x="300" y="110" text-anchor="middle" fill="#807479" font-size="14">ไม่มีบันทึกประวัติน้ำหนัก</text>`;
+                return;
+            }
+
+            const width = 600;
+            const height = 180;
+            const paddingLeft = 40;
+            const paddingRight = 40;
+            const paddingTop = 20;
+            const paddingBottom = 20;
+
+            const usableWidth = width - paddingLeft - paddingRight;
+            const usableHeight = height - paddingTop - paddingBottom;
+
+            // Find min/max values
+            const values = history.map(h => h.value);
+            const maxVal = Math.max(...values, 10) * 1.1; // pad max a bit
+            const minVal = Math.max(0, Math.min(...values) * 0.9);
+
+            // Compute coordinates
+            const points = [];
+            const numPoints = history.length;
+
+            history.forEach((h, index) => {
+                const x = paddingLeft + (index / Math.max(1, numPoints - 1)) * usableWidth;
+                const valueRange = maxVal - minVal;
+                // invert y since SVG 0,0 is top left
+                const y = paddingTop + usableHeight - ((h.value - minVal) / (valueRange || 1)) * usableHeight;
+                points.push({ x, y, label: h.date, val: h.value });
+            });
+
+            // Draw grid lines
+            const gridLines = 3;
+            for (let i = 0; i <= gridLines; i++) {
+                const y = paddingTop + (i / gridLines) * usableHeight;
+                const weightVal = (maxVal - (i / gridLines) * (maxVal - minVal)).toFixed(1);
+                
+                // line
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", paddingLeft);
+                line.setAttribute("y1", y);
+                line.setAttribute("x2", width - paddingRight);
+                line.setAttribute("y2", y);
+                line.setAttribute("stroke", "#d9e3f4");
+                line.setAttribute("stroke-dasharray", "4,4");
+                line.setAttribute("stroke-width", "1");
+                svg.appendChild(line);
+
+                // weight text label
+                const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                txt.setAttribute("x", paddingLeft - 8);
+                txt.setAttribute("y", y + 4);
+                txt.setAttribute("text-anchor", "end");
+                txt.setAttribute("fill", "#807479");
+                txt.setAttribute("font-size", "10");
+                txt.textContent = weightVal;
+                svg.appendChild(txt);
+            }
+
+            // Draw line connection path
+            if (points.length > 1) {
+                let pathD = `M ${points[0].x} ${points[0].y}`;
+                for (let i = 1; i < points.length; i++) {
+                    pathD += ` L ${points[i].x} ${points[i].y}`;
+                }
+
+                // Smooth background gradient under chart
+                let gradientD = `${pathD} L ${points[points.length - 1].x} ${paddingTop + usableHeight} L ${points[0].x} ${paddingTop + usableHeight} Z`;
+                
+                const gradPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                gradPath.setAttribute("d", gradientD);
+                gradPath.setAttribute("fill", "rgba(118, 84, 105, 0.05)");
+                svg.appendChild(gradPath);
+
+                const linePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                linePath.setAttribute("d", pathD);
+                linePath.setAttribute("fill", "none");
+                linePath.setAttribute("stroke", "var(--color-primary)");
+                linePath.setAttribute("stroke-width", "3");
+                svg.appendChild(linePath);
+            }
+
+            // Draw dots & interactive label tooltips
+            points.forEach((p, idx) => {
+                const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", p.x);
+                circle.setAttribute("cy", p.y);
+                circle.setAttribute("r", "5");
+                circle.setAttribute("class", "chart-dot");
+                group.appendChild(circle);
+
+                // Show value text above dot
+                const valueText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                valueText.setAttribute("x", p.x);
+                valueText.setAttribute("y", p.y - 12);
+                valueText.setAttribute("text-anchor", "middle");
+                valueText.setAttribute("fill", "var(--color-primary)");
+                valueText.setAttribute("font-size", "11");
+                valueText.setAttribute("font-weight", "700");
+                valueText.textContent = `${p.val}kg`;
+                group.appendChild(valueText);
+
+                // Draw X-axis label beneath
+                const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                labelText.setAttribute("x", p.x);
+                labelText.setAttribute("y", height + 15);
+                labelText.setAttribute("text-anchor", "middle");
+                labelText.setAttribute("fill", "#807479");
+                labelText.setAttribute("font-size", "11");
+                labelText.textContent = p.label;
+                group.appendChild(labelText);
+
+                svg.appendChild(group);
+            });
+        }
+
+        function handleAddWeight(event) {
+            event.preventDefault();
+            const pet = getPet(currentPetId);
+            if (!pet) return;
+
+            const weightInput = document.getElementById("newWeight");
+            const monthInput = document.getElementById("newWeightMonth");
+            const newW = parseFloat(weightInput.value);
+            const month = monthInput.value.trim();
+
+            if (!isNaN(newW) && month) {
+                // Add to history
+                const updatedHistory = [...(pet.weightHistory || [])];
+                updatedHistory.push({ date: month, value: newW });
+
+                // Update weight
+                updatePet(currentPetId, {
+                    weight: newW,
+                    weightHistory: updatedHistory
+                });
+
+                // reload
+                weightInput.value = "";
+                monthInput.value = "";
+                loadPetDetails();
+            }
+        }
+
+        // Toggle completed/upcoming status
+        function toggleVaccineStatus(vaccineId) {
+            const pet = getPet(currentPetId);
+            if (!pet || !pet.vaccines) return;
+
+            const updatedVaccines = pet.vaccines.map(vac => {
+                if (vac.id === vaccineId) {
+                    const newStatus = vac.status === "Completed" ? "Upcoming" : "Completed";
+                    const newDate = newStatus === "Completed" ? new Date().toISOString().split('T')[0] : "";
+                    return { ...vac, status: newStatus, date: newDate };
+                }
+                return vac;
+            });
+
+            updatePet(currentPetId, { vaccines: updatedVaccines });
+            loadPetDetails();
+        }
+
+        // Vaccine creation Modal
+        function openVaccineModal() {
+            document.getElementById("vaccineModal").classList.add("show");
+        }
+
+        function closeVaccineModal() {
+            document.getElementById("vaccineModal").classList.remove("show");
+            document.getElementById("vaccineForm").reset();
+        }
+
+        function handleVaccineSubmit(event) {
+            event.preventDefault();
+            const pet = getPet(currentPetId);
+            if (!pet) return;
+
+            const name = document.getElementById("vacName").value.trim();
+            const date = document.getElementById("vacDate").value;
+            const nextDate = document.getElementById("vacNextDate").value;
+            const status = document.getElementById("vacStatus").value;
+
+            const newVac = {
+                id: "v-" + Date.now(),
+                name: name,
+                date: date,
+                nextDate: nextDate,
+                status: status
+            };
+
+            const updatedVaccines = [...(pet.vaccines || [])];
+            updatedVaccines.push(newVac);
+
+            updatePet(currentPetId, { vaccines: updatedVaccines });
+            
+            closeVaccineModal();
+            loadPetDetails();
+        }
+
+        function exportMedicalRecords() {
+            const pet = getPet(currentPetId);
+            if (!pet) return;
+
+            const formattedJson = JSON.stringify(pet, null, 2);
+            const blob = new Blob([formattedJson], {type: "application/json"});
+            const url  = URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${pet.name}_medical_profile.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

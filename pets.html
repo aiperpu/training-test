@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unipet - Pet Care Management</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: var(--space-stack-md);
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .filter-tab {
+            padding: 8px 20px;
+            background-color: var(--color-surface-container-low);
+            border-radius: var(--radius-full);
+            color: var(--color-on-surface-variant);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover {
+            background-color: var(--color-surface-container-high);
+        }
+
+        .filter-tab.active {
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+        }
+
+        .pet-card {
+            position: relative;
+        }
+
+        .pet-delete-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--color-outline);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            z-index: 5;
+        }
+
+        .pet-delete-btn:hover {
+            background-color: var(--color-error-container);
+            color: var(--color-error);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                </div>
+                <div>
+                    <h1 class="brand-name">unipet</h1>
+                    <p class="brand-sub">Pet Care Management</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pets.html" class="nav-item active">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                    <span>Pets</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">help</span>
+                    <span>Help</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" id="petSearch" placeholder="Search pets by name, breed, status..." oninput="filterPets()">
+                </div>
+                <div class="user-profile-menu">
+                    <button class="icon-btn has-notification">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="icon-btn">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-left: 8px;">
+                        <div style="text-align: right; line-height: 1.2;" class="hidden-sm">
+                            <p class="text-label-md" style="font-weight: 700;">คุณสมใจ ใจดี</p>
+                            <p class="text-label-sm text-muted">Pet Owner</p>
+                        </div>
+                        <a href="pets.html" class="user-avatar-link">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeksdOzLLXtBRtIJHsgy3bAnROXxjXWCVbEK8TGD5fR5cQAsqJIzvHFrbZkJaEiDkDMR1uJE2aOQSzsJPlji1kjSEcnk8mDUckNXnb_qjwUlU9xmEo3Y25SqAmmI4M7A--oQMbULLZz6BpuPqBuhCfrn5N8Ea7vDdHJm6gVlg4FBE5xKeP7R9K4XsApxquWanYWM8bGlVPYCUa1Dr7d_VJKyrMx5ywxbfFM1WK8OEQeWCSkBRcVlPeNA" alt="Owner Profile">
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Title and CTA -->
+            <section style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-gutter);">
+                <div>
+                    <h2 class="text-headline-lg">Pets Care Management</h2>
+                    <p class="text-body-md text-muted" style="margin-top: 4px;">Explore details, log medications, and track the development of your pets.</p>
+                </div>
+                <div>
+                    <a href="add-pet.html" class="btn btn-primary">
+                        <span class="material-symbols-outlined">add</span>
+                        <span>Add New Pet</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Filter tabs -->
+            <section>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="setSpeciesFilter('all', this)">All Pets</button>
+                    <button class="filter-tab" onclick="setSpeciesFilter('dog', this)">Dogs 🐶</button>
+                    <button class="filter-tab" onclick="setSpeciesFilter('cat', this)">Cats 🐱</button>
+                    <button class="filter-tab" onclick="setSpeciesFilter('other', this)">Others 🐰</button>
+                </div>
+
+                <!-- Dynamic Pet Grid -->
+                <div class="pet-grid" id="petsListContainer">
+                    <!-- Cards injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Home</span>
+            </a>
+            <a href="pets.html" class="mobile-nav-item active">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                <span>Pets</span>
+            </a>
+            <div class="mobile-fab-placeholder">
+                <a href="add-pet.html" class="mobile-fab">
+                    <span class="material-symbols-outlined">add</span>
+                </a>
+            </div>
+            <a href="schedule.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>Schedule</span>
+            </a>
+            <a href="#" class="mobile-nav-item" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-headline-sm" style="color: var(--color-error);">Delete Pet Profile</h3>
+                <button class="icon-btn" onclick="closeDeleteModal()"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-body-md">Are you sure you want to delete <strong id="deletePetName">Mochi</strong>? This will permanently remove their records, weight logs, and vaccination calendar schedules. This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Database Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        let currentSpeciesFilter = "all";
+        let petToDeleteId = null;
+
+        document.addEventListener("DOMContentLoaded", function() {
+            checkAuthRedirect();
+            
+            // Check if there's a search query from Dashboard
+            const query = sessionStorage.getItem("pet_search_query");
+            if (query) {
+                document.getElementById("petSearch").value = query;
+                sessionStorage.removeItem("pet_search_query");
+            }
+            
+            renderPets();
+        });
+
+        function renderPets() {
+            const pets = getPets();
+            const container = document.getElementById("petsListContainer");
+            container.innerHTML = "";
+
+            const searchQuery = document.getElementById("petSearch").value.toLowerCase().trim();
+
+            const filteredPets = pets.filter(pet => {
+                // Filter by species
+                if (currentSpeciesFilter !== "all" && pet.species !== currentSpeciesFilter) {
+                    return false;
+                }
+                
+                // Filter by search query
+                if (searchQuery) {
+                    const matchName = pet.name.toLowerCase().includes(searchQuery);
+                    const matchBreed = pet.breed.toLowerCase().includes(searchQuery);
+                    const matchStatus = pet.status.toLowerCase().includes(searchQuery);
+                    return matchName || matchBreed || matchStatus;
+                }
+
+                return true;
+            });
+
+            if (filteredPets.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--color-outline);">
+                        <span class="material-symbols-outlined" style="font-size: 4rem; margin-bottom: var(--space-gutter);">pest_control_rodent</span>
+                        <p class="text-body-lg">No pets found matching the criteria.</p>
+                        <a href="add-pet.html" style="color: var(--color-primary); font-weight: 700; margin-top: 8px; display: inline-block;">Register a new pet now</a>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredPets.forEach(pet => {
+                const statusClass = pet.status.toLowerCase().replace(" ", "-");
+                let statusBadgeText = pet.status;
+                if (pet.status === "Healthy") statusBadgeText = "สุขภาพดี";
+                else if (pet.status === "Check-up Due") statusBadgeText = "ถึงกำหนดตรวจ";
+                else if (pet.status === "In Treatment") statusBadgeText = "อยู่ระหว่างการรักษา";
+
+                const card = document.createElement("div");
+                card.className = "pet-card-wrapper";
+                card.style.position = "relative";
+                card.innerHTML = `
+                    <button class="pet-delete-btn" title="Delete Profile" onclick="openDeleteModal('${pet.id}', '${pet.name.replace(/'/g, "\\'")}', event)">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">delete</span>
+                    </button>
+                    <a href="pet-detail.html?id=${pet.id}" class="pet-card ${pet.gender}">
+                        <div class="pet-card-header">
+                            <div class="pet-avatar-wrapper">
+                                <img src="${pet.image}" class="pet-avatar" alt="${pet.name}">
+                                <div>
+                                    <h4 class="pet-name" style="font-size: 1.125rem;">${pet.name}</h4>
+                                    <span class="status-chip ${statusClass}" style="margin-top: 4px;">${statusBadgeText}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pet-card-info-table">
+                            <div class="pet-info-row">
+                                <span class="pet-info-label">Breed</span>
+                                <span class="pet-info-value">${pet.breed}</span>
+                            </div>
+                            <div class="pet-info-row">
+                                <span class="pet-info-label">Age</span>
+                                <span class="pet-info-value">${pet.age}</span>
+                            </div>
+                        </div>
+                        <div class="pet-next-appt">
+                            <div class="appt-title-row">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">event</span>
+                                <span>Next Action</span>
+                            </div>
+                            <p class="appt-desc">${getPetNextAction(pet)}</p>
+                        </div>
+                    </a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getPetNextAction(pet) {
+            if (pet.vaccines) {
+                const upcoming = pet.vaccines.find(v => v.status === "Upcoming" || v.status === "Overdue");
+                if (upcoming) {
+                    const opt = { month: 'short', day: 'numeric' };
+                    const dateStr = upcoming.nextDate ? " - " + new Date(upcoming.nextDate).toLocaleDateString("en-US", opt) : "";
+                    return `${upcoming.name}${dateStr}`;
+                }
+            }
+            return "No scheduled actions";
+        }
+
+        function setSpeciesFilter(species, element) {
+            currentSpeciesFilter = species;
+            
+            // Toggle active classes on tabs
+            document.querySelectorAll(".filter-tab").forEach(tab => {
+                tab.classList.remove("active");
+            });
+            element.classList.add("active");
+
+            renderPets();
+        }
+
+        function filterPets() {
+            renderPets();
+        }
+
+        // Modal triggers
+        function openDeleteModal(id, name, event) {
+            event.preventDefault(); // prevent navigation on card wrapper anchor
+            event.stopPropagation();
+            petToDeleteId = id;
+            document.getElementById("deletePetName").textContent = name;
+            
+            const modal = document.getElementById("deleteModal");
+            modal.classList.add("show");
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById("deleteModal");
+            modal.classList.remove("show");
+            petToDeleteId = null;
+        }
+
+        document.getElementById("confirmDeleteBtn").addEventListener("click", function() {
+            if (petToDeleteId) {
+                deletePet(petToDeleteId);
+                closeDeleteModal();
+                renderPets();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unipet | Dashboard</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        /* Extra custom stylesheet items for dashboard widgets */
+        .widget-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-stack-md);
+        }
+
+        .stat-card {
+            background-color: var(--color-surface-container-lowest);
+            padding: var(--space-gutter);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-level-1);
+            display: flex;
+            align-items: center;
+            gap: var(--space-gutter);
+            border: 1px solid rgba(209, 195, 201, 0.1);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card:nth-child(1) .stat-icon {
+            background-color: var(--color-primary-container);
+            color: var(--color-on-primary-container);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background-color: var(--color-secondary-container);
+            color: var(--color-on-secondary-container);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background-color: var(--color-tertiary-container);
+            color: var(--color-on-tertiary-container);
+        }
+
+        .dashboard-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-stack-md);
+        }
+
+        .welcome-hero {
+            background: linear-gradient(135deg, var(--color-primary-container) 0%, rgba(229, 238, 255, 0.4) 100%);
+            padding: var(--space-stack-md) var(--space-container-padding);
+            border-radius: var(--radius-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(251, 207, 232, 0.3);
+            margin-bottom: var(--space-stack-md);
+        }
+
+        .welcome-text h2 {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 992px) {
+            .widget-grid {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+                </div>
+                <div>
+                    <h1 class="brand-name">unipet</h1>
+                    <p class="brand-sub">Pet Care Management</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pets.html" class="nav-item">
+                    <span class="material-symbols-outlined">pets</span>
+                    <span>Pets</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">help</span>
+                    <span>Help</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Search pets, appointments..." oninput="handleSearch(this.value)">
+                </div>
+                <div class="user-profile-menu">
+                    <button class="icon-btn has-notification">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="icon-btn">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-left: 8px;">
+                        <div style="text-align: right; line-height: 1.2;" class="hidden-sm">
+                            <p class="text-label-md" style="font-weight: 700;" id="userNameHeader">คุณสมใจ ใจดี</p>
+                            <p class="text-label-sm text-muted">Pet Owner</p>
+                        </div>
+                        <a href="pets.html" class="user-avatar-link">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeksdOzLLXtBRtIJHsgy3bAnROXxjXWCVbEK8TGD5fR5cQAsqJIzvHFrbZkJaEiDkDMR1uJE2aOQSzsJPlji1kjSEcnk8mDUckNXnb_qjwUlU9xmEo3Y25SqAmmI4M7A--oQMbULLZz6BpuPqBuhCfrn5N8Ea7vDdHJm6gVlg4FBE5xKeP7R9K4XsApxquWanYWM8bGlVPYCUa1Dr7d_VJKyrMx5ywxbfFM1WK8OEQeWCSkBRcVlPeNA" alt="Owner Profile">
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Greeting Banner -->
+            <section class="welcome-hero">
+                <div class="welcome-text">
+                    <h2 class="text-headline-lg">Welcome back, <span id="welcomeName">Somjai</span>!</h2>
+                    <p class="text-body-md text-muted" style="margin-top: 4px;">You have 2 pet health updates and 1 appointment scheduled for today.</p>
+                </div>
+                <div class="welcome-graphic hidden-sm">
+                    <span class="material-symbols-outlined" style="font-size: 5rem; color: var(--color-primary); opacity: 0.85;">medical_services</span>
+                </div>
+            </section>
+
+            <!-- Metric Cards -->
+            <section class="widget-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <span class="material-symbols-outlined">pets</span>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-muted">Total Pets</p>
+                        <h3 class="text-headline-sm" id="countPets">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <span class="material-symbols-outlined">event_note</span>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-muted">Appointments</p>
+                        <h3 class="text-headline-sm" id="countAppointments">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <span class="material-symbols-outlined">vaccines</span>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-muted">Vaccines Overdue</p>
+                        <h3 class="text-headline-sm" id="countVaccinesOverdue" style="color: var(--color-error);">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Layout Bento Split -->
+            <div class="dashboard-content-grid">
+                <!-- Left: Recent Profiles & Activities -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                    <div class="glass-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-gutter);">
+                            <h3 class="text-headline-sm">Registered Pets</h3>
+                            <a href="pets.html" class="text-label-sm" style="color: var(--color-primary); text-decoration: none; font-weight: 700;">View All</a>
+                        </div>
+                        <div class="pet-grid" id="dashboardPetsList">
+                            <!-- Pets loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 class="text-headline-sm" style="margin-bottom: var(--space-gutter);">Upcoming Appointments</h3>
+                        <div class="timeline" id="upcomingTimeline">
+                            <!-- Appointments loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: mini calendar / wellness advice card -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-stack-md);">
+                    <!-- Wellness Tip -->
+                    <div class="glass-card" style="background-color: rgba(251, 207, 232, 0.15); border-color: rgba(251, 207, 232, 0.4); position: relative; overflow: hidden; padding-bottom: 30px;">
+                        <h4 class="text-label-md" style="color: var(--color-primary); margin-bottom: 8px;">Wellness Tip of the Day</h4>
+                        <p class="text-body-sm text-muted">Ensure Luna has plenty of water today after her vet visit. Regular hydration helps recovery and keeps coats glowing!</p>
+                        <span class="material-symbols-outlined" style="position: absolute; right: -10px; bottom: -10px; font-size: 80px; color: var(--color-primary); opacity: 0.08;">lightbulb</span>
+                    </div>
+
+                    <!-- Mini CTA Card -->
+                    <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+                        <span class="material-symbols-outlined" style="font-size: 3rem; color: var(--color-secondary);">calendar_month</span>
+                        <h4 class="text-headline-sm">Book New Appointment</h4>
+                        <p class="text-body-sm text-muted">Instantly schedule vet check-ups, dental cleanings, or grooming visits.</p>
+                        <a href="schedule.html" class="btn btn-primary" style="width: 100%;">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item active">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                <span>Home</span>
+            </a>
+            <a href="pets.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">pets</span>
+                <span>Pets</span>
+            </a>
+            <div class="mobile-fab-placeholder">
+                <a href="add-pet.html" class="mobile-fab">
+                    <span class="material-symbols-outlined">add</span>
+                </a>
+            </div>
+            <a href="schedule.html" class="mobile-nav-item">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>Schedule</span>
+            </a>
+            <a href="#" class="mobile-nav-item" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Core Database Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            checkAuthRedirect();
+            loadDashboardData();
+        });
+
+        function loadDashboardData() {
+            const pets = getPets();
+            const appointments = getAppointments();
+            
+            // Set counts
+            document.getElementById("countPets").textContent = pets.length;
+            document.getElementById("countAppointments").textContent = appointments.filter(a => a.status === "Upcoming").length;
+            
+            // Count vaccines overdue
+            let overdueCount = 0;
+            pets.forEach(p => {
+                if (p.vaccines) {
+                    p.vaccines.forEach(v => {
+                        if (v.status === "Overdue") overdueCount++;
+                    });
+                }
+            });
+            document.getElementById("countVaccinesOverdue").textContent = overdueCount;
+            
+            // Render first 3 pets
+            const petsContainer = document.getElementById("dashboardPetsList");
+            petsContainer.innerHTML = "";
+            
+            pets.slice(0, 3).forEach(pet => {
+                const statusClass = pet.status.toLowerCase().replace(" ", "-");
+                let statusBadgeText = pet.status;
+                if (pet.status === "Healthy") statusBadgeText = "สุขภาพดี";
+                else if (pet.status === "Check-up Due") statusBadgeText = "ถึงกำหนดตรวจ";
+                else if (pet.status === "In Treatment") statusBadgeText = "อยู่ระหว่างการรักษา";
+                
+                const card = document.createElement("a");
+                card.href = `pet-detail.html?id=${pet.id}`;
+                card.className = `pet-card ${pet.gender}`;
+                card.innerHTML = `
+                    <div class="pet-card-header">
+                        <div class="pet-avatar-wrapper">
+                            <img src="${pet.image}" class="pet-avatar" alt="${pet.name}">
+                            <div>
+                                <h4 class="pet-name">${pet.name}</h4>
+                                <span class="status-chip ${statusClass}" style="margin-top: 4px;">${statusBadgeText}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pet-card-info-table">
+                        <div class="pet-info-row">
+                            <span class="pet-info-label">Breed</span>
+                            <span class="pet-info-value">${pet.breed}</span>
+                        </div>
+                        <div class="pet-info-row">
+                            <span class="pet-info-label">Age</span>
+                            <span class="pet-info-value">${pet.age}</span>
+                        </div>
+                    </div>
+                    <div class="pet-next-appt">
+                        <div class="appt-title-row">
+                            <span class="material-symbols-outlined" style="font-size: 14px;">event</span>
+                            <span>Next Action</span>
+                        </div>
+                        <p class="appt-desc">${getPetNextAction(pet)}</p>
+                    </div>
+                `;
+                petsContainer.appendChild(card);
+            });
+            
+            // Render upcoming timeline
+            const timelineContainer = document.getElementById("upcomingTimeline");
+            timelineContainer.innerHTML = "";
+            
+            // Sort appointments by date
+            const sortedApps = appointments
+                .filter(a => a.status === "Upcoming")
+                .sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+            if (sortedApps.length === 0) {
+                timelineContainer.innerHTML = `<p class="text-body-sm text-muted">No upcoming appointments scheduled.</p>`;
+            } else {
+                sortedApps.slice(0, 3).forEach((app, index) => {
+                    const isUrgent = app.severity === "urgent";
+                    const isFirst = index === 0;
+                    
+                    // Format Date nicely
+                    const opt = { month: 'short', day: 'numeric' };
+                    const formattedDate = new Date(app.date).toLocaleDateString("en-US", opt);
+                    
+                    const item = document.createElement("div");
+                    item.className = `timeline-item ${isFirst ? 'active' : ''}`;
+                    item.innerHTML = `
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-time">${formattedDate}, ${app.time} ${isUrgent ? '<span class="status-chip due" style="padding: 2px 8px; font-size: 10px; margin-left: 8px;">Urgent</span>' : ''}</p>
+                            <h4 class="timeline-title">${app.title}: ${app.petName}</h4>
+                            <p class="timeline-subtitle text-muted">${app.location}</p>
+                        </div>
+                    `;
+                    timelineContainer.appendChild(item);
+                });
+            }
+        }
+        
+        function getPetNextAction(pet) {
+            if (pet.vaccines) {
+                const upcoming = pet.vaccines.find(v => v.status === "Upcoming" || v.status === "Overdue");
+                if (upcoming) {
+                    const opt = { month: 'short', day: 'numeric' };
+                    const dateStr = upcoming.nextDate ? " - " + new Date(upcoming.nextDate).toLocaleDateString("en-US", opt) : "";
+                    return `${upcoming.name}${dateStr}`;
+                }
+            }
+            return "No scheduled actions";
+        }
+
+        function handleSearch(query) {
+            // Can route or search on dashboard
+            if (query.trim().length > 2) {
+                sessionStorage.setItem("pet_search_query", query);
+                window.location.href = "pets.html";
+            }
+        }
+    </script>
+</body>
+</html>

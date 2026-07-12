@@ -1,0 +1,258 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Login - unipet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Shared Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#46617f",
+                    "primary-container": "#fbcfe8",
+                    "on-primary-container": "#78566b",
+                    "on-background": "#121c28",
+                    "on-tertiary-container": "#4a55bd",
+                    "surface-container-highest": "#d9e3f4",
+                    "primary-fixed-dim": "#e5bad3",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#bdc2ff",
+                    "outline-variant": "#d1c3c9",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#001d35",
+                    "tertiary": "#4953bc",
+                    "on-tertiary-fixed": "#000767",
+                    "tertiary-fixed": "#e0e0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#2c1325",
+                    "secondary-fixed": "#d0e4ff",
+                    "surface-container-low": "#eef4ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed-variant": "#5c3d51",
+                    "surface-variant": "#d9e3f4",
+                    "on-secondary-fixed-variant": "#2d4965",
+                    "secondary-container": "#c1dcff",
+                    "primary-fixed": "#ffd8ed",
+                    "outline": "#807479",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#2f3aa3",
+                    "surface-bright": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "inverse-surface": "#27313e",
+                    "surface-tint": "#765469",
+                    "inverse-primary": "#e5bad3",
+                    "secondary-fixed-dim": "#adc9eb",
+                    "tertiary-container": "#d6d8ff",
+                    "on-surface-variant": "#4e4449",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#dfe9fa",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d1dbec",
+                    "secondary": "#45607e",
+                    "on-surface": "#121c28",
+                    "background": "#f8f9ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary": "#765469",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "container-padding": "24px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "headline-sm": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"],
+                    "headline-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .pastel-blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: move 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(189, 194, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center relative">
+<!-- Background Organic Shapes -->
+<div class="pastel-blob bg-primary-container w-[500px] h-[500px] rounded-full top-[-10%] left-[-10%]"></div>
+<div class="pastel-blob bg-tertiary-container w-[600px] h-[600px] rounded-full bottom-[-15%] right-[-10%]" style="animation-delay: -5s;"></div>
+<div class="pastel-blob bg-secondary-container w-[400px] h-[400px] rounded-full top-[20%] right-[15%]" style="animation-delay: -10s;"></div>
+<!-- Login Container -->
+<main class="w-full max-w-[480px] px-container-padding z-10">
+<!-- Brand Identity -->
+<div class="flex flex-col items-center mb-stack-lg animate-fade-in">
+<div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg mb-gutter overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A stylized, minimalist 3D icon of a friendly domestic cat and dog profile, rendered in soft claymation style with a warm pink and soft indigo color palette. The character design is rounded and cute, set against a clean white studio background with soft directional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGkeuJDnBWUYz9NXFVZLP2H-AqU0HwPzxp7J3YVjJZsq3vdZw1iCntknB0eTfcK1bmhQtt-xpNJfxVm4NhteNWgC9zr6JtRWhriBnIbgm0HynMKHZ_weI2guv4JacUvbPgxfE3KWAIuYq3yS4mP4DOxgpqrhfm7oCzTlMsh-xAm86zuwZDbsiw2Q5j97_ccpfrqYIfzxpnrikAfZXpoLp-YR_L59SS5QgFc4t93VTpYvlUlnOYxJU2OQ">
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-center">
+                Welcome back to unipet
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-base">
+                Your pet's health, organized and stress-free.
+            </p>
+</div>
+<!-- Login Card -->
+<div class="glass-card p-stack-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-white/50">
+<form action="#" class="space-y-stack-md" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant block ml-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-gutter top-1/2 -translate-y-1/2 text-outline group-focus-within:text-tertiary transition-colors">
+                            mail
+                        </span>
+<input class="w-full pl-[48px] pr-gutter py-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md focus:border-tertiary transition-all" id="email" placeholder="hello@petparent.com" required="" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-base">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-tertiary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-gutter top-1/2 -translate-y-1/2 text-outline group-focus-within:text-tertiary transition-colors">
+                            lock
+                        </span>
+<input class="w-full pl-[48px] pr-[48px] py-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md focus:border-tertiary transition-all" id="password" placeholder="••••••••" required="" type="password">
+<button class="absolute right-gutter top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-base px-1">
+<input class="w-5 h-5 rounded border-outline-variant text-tertiary focus:ring-tertiary/20 cursor-pointer" id="remember" type="checkbox">
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer select-none" for="remember">
+                        Remember Me
+                    </label>
+</div>
+<!-- Login Button -->
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="w-full bg-tertiary hover:bg-on-tertiary-fixed-variant text-on-tertiary font-headline-sm text-headline-sm py-stack-sm rounded-full shadow-lg shadow-tertiary/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center">
+                    Login
+                </a>
+<!-- Social Login Separator -->
+<div class="relative flex items-center py-base">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="flex-shrink mx-gutter font-label-sm text-label-sm text-outline">OR</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<!-- Social Login Buttons -->
+<div class="grid grid-cols-2 gap-gutter">
+<button class="flex items-center justify-center gap-base py-stack-sm bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/20 rounded-lg transition-colors active:scale-95" type="button">
+<img class="w-5 h-5" data-alt="A clean, flat vector illustration of the Google logo icon on a white background, captured with crisp edges and professional minimalism to suit a high-end UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVusA1AW87wSK2jx62lIu2qgeagf88Yl3zy-xt4IIBl6wdcVooQqLCMYVNmwcPO0kgxX4ypRSvhgOs1K7gpi432QyBu-7vRBNX84-Hyj5RRyoOVbFn9-O0l7-6oQ0W_q1gZChNKgbUzgYdFk0LNVTvGrsEea0iriUeT--yFmgLI6I78heDWKV-jx9Lg9LaZDwL0IA-3-hLGo_qDYBBxz-tt-8NbwPzA26Op9uL6dqlVt6bVMxgoIDkKQ">
+<span class="font-label-md text-label-md text-on-surface-variant">Google</span>
+</button>
+<button class="flex items-center justify-center gap-base py-stack-sm bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/20 rounded-lg transition-colors active:scale-95" type="button">
+<img class="w-5 h-5" data-alt="A clean, flat vector illustration of the Apple logo icon in minimalist black on a white background, captured with crisp edges and professional minimalism to suit a high-end UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0aKvzK6zcBmNbSWTiIOIKxCAlZGd7vv97g5PfLBfAMShSJeLWr0B_g7HEi86bn748DCZVs-nejba6aI0mBDwPQr9lmIYYKKmAAqaYl9XsVfe1yDmO4Dqn8YW9AVT5vvfwuScOrcZtboHix-bLkTRfsBvfHZVyRbpeOn0-458ms7g229-G4BEktazIxUCmasjv2HXfJHiA4eKu5rUPKW7_2AK0wMgqd6nBEerrGtYtpleBw4M79Sm2Cg">
+<span class="font-label-md text-label-md text-on-surface-variant">Apple</span>
+</button>
+</div>
+</form>
+<!-- Sign Up Prompt -->
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-stack-lg">
+                New to unipet? <a class="text-primary font-bold hover:underline" href="#">Create an account</a>
+</p>
+</div>
+<!-- Footer Links -->
+<footer class="mt-stack-lg flex justify-center gap-gutter">
+<a class="font-label-sm text-label-sm text-outline hover:text-on-surface-variant" href="#">Privacy Policy</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-sm text-label-sm text-outline hover:text-on-surface-variant" href="#">Terms of Service</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-sm text-label-sm text-outline hover:text-on-surface-variant" href="#">Help Center</a>
+</footer>
+</main>
+<script>
+        // Micro-interaction for input fields
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.classList.add('transition-transform');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Floating blobs parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.pastel-blob');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 20;
+                const xPos = (x - 0.5) * speed;
+                const yPos = (y - 0.5) * speed;
+                blob.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            });
+        });
+    </script>
+
+
+</body></html>

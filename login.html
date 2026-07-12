@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Unipet</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 100vh;
+            padding: var(--space-container-padding);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 440px;
+            z-index: 10;
+        }
+
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: var(--space-stack-md);
+            text-align: center;
+        }
+
+        .brand-logo-large {
+            width: 64px;
+            height: 64px;
+            background-color: var(--color-primary);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-level-1);
+            margin-bottom: var(--space-gutter);
+            overflow: hidden;
+        }
+
+        .brand-logo-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .input-group-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group-icon .material-symbols-outlined {
+            position: absolute;
+            left: 14px;
+            color: var(--color-outline);
+            transition: color var(--transition-fast);
+        }
+
+        .input-group-icon input {
+            padding-left: 44px;
+            padding-right: 44px;
+        }
+
+        .input-group-icon:focus-within .material-symbols-outlined {
+            color: var(--color-primary);
+        }
+
+        .pw-toggle-btn {
+            position: absolute;
+            right: 14px;
+            background: transparent;
+            border: none;
+            color: var(--color-outline);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .pw-toggle-btn:hover {
+            color: var(--color-on-surface);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: var(--space-gutter) 0;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--color-on-surface-variant);
+        }
+
+        .checkbox-container input {
+            width: 18px;
+            height: 18px;
+            border-radius: var(--radius-sm);
+            accent-color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        .social-divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-gutter);
+            margin: var(--space-stack-md) 0;
+            color: var(--color-outline);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .social-divider::before, .social-divider::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background-color: var(--color-outline-variant);
+            opacity: 0.3;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-gutter);
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border-radius: var(--radius-default);
+            background-color: var(--color-surface-container-low);
+            border: 1px solid rgba(209, 195, 201, 0.2);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-on-surface-variant);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .social-btn:hover {
+            background-color: var(--color-surface-container-high);
+        }
+
+        .social-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        footer.login-footer {
+            margin-top: var(--space-stack-lg);
+            display: flex;
+            justify-content: center;
+            gap: var(--space-gutter);
+            font-size: 0.75rem;
+            color: var(--color-outline);
+            z-index: 10;
+        }
+
+        footer.login-footer a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer.login-footer a:hover {
+            color: var(--color-on-surface-variant);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+    <!-- Parallax Pastel Blobs -->
+    <div class="pastel-blob" style="width: 500px; height: 500px; background-color: var(--color-primary-container); top: -10%; left: -10%;"></div>
+    <div class="pastel-blob" style="width: 600px; height: 600px; background-color: var(--color-tertiary-container); bottom: -15%; right: -10%; animation-delay: -5s;"></div>
+    <div class="pastel-blob" style="width: 400px; height: 400px; background-color: var(--color-secondary-container); top: 20%; right: 15%; animation-delay: -10s;"></div>
+
+    <main class="login-wrapper">
+        <!-- Brand identity -->
+        <div class="brand-header">
+            <div class="brand-logo-large">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGkeuJDnBWUYz9NXFVZLP2H-AqU0HwPzxp7J3YVjJZsq3vdZw1iCntknB0eTfcK1bmhQtt-xpNJfxVm4NhteNWgC9zr6JtRWhriBnIbgm0HynMKHZ_weI2guv4JacUvbPgxfE3KWAIuYq3yS4mP4DOxgpqrhfm7oCzTlMsh-xAm86zuwZDbsiw2Q5j97_ccpfrqYIfzxpnrikAfZXpoLp-YR_L59SS5QgFc4t93VTpYvlUlnOYxJU2OQ" alt="Unipet Logo">
+            </div>
+            <h1 class="text-headline-lg" style="color: var(--color-primary);">Welcome back to unipet</h1>
+            <p class="text-body-md text-muted" style="margin-top: 6px;">Your pet's health, organized and stress-free.</p>
+        </div>
+
+        <!-- Glass card form container -->
+        <div class="glass-card">
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <!-- Email field -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-group-icon">
+                        <span class="material-symbols-outlined">mail</span>
+                        <input type="email" id="email" class="form-control" placeholder="hello@petparent.com" required value="somjai@unipet.com">
+                    </div>
+                </div>
+
+                <!-- Password field -->
+                <div class="form-group" style="margin-top: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2px;">
+                        <label for="password" style="margin: 0;">Password</label>
+                        <a href="#" class="text-label-sm" style="color: var(--color-tertiary); text-decoration: none; font-weight: 600;">Forgot password?</a>
+                    </div>
+                    <div class="input-group-icon">
+                        <span class="material-symbols-outlined">lock</span>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required value="password123">
+                        <button type="button" class="pw-toggle-btn" onclick="togglePasswordVisibility()">
+                            <span class="material-symbols-outlined" id="pw-icon">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember me -->
+                <label class="checkbox-container">
+                    <input type="checkbox" id="remember" checked>
+                    <span>Remember Me</span>
+                </label>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem; border-radius: var(--radius-full); margin-top: 8px;">
+                    Login
+                </button>
+
+                <!-- Social separator -->
+                <div class="social-divider">OR</div>
+
+                <!-- Social login -->
+                <div class="social-grid">
+                    <button type="button" class="social-btn">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVusA1AW87wSK2jx62lIu2qgeagf88Yl3zy-xt4IIBl6wdcVooQqLCMYVNmwcPO0kgxX4ypRSvhgOs1K7gpi432QyBu-7vRBNX84-Hyj5RRyoOVbFn9-O0l7-6oQ0W_q1gZChNKgbUzgYdFk0LNVTvGrsEea0iriUeT--yFmgLI6I78heDWKV-jx9Lg9LaZDwL0IA-3-hLGo_qDYBBxz-tt-8NbwPzA26Op9uL6dqlVt6bVMxgoIDkKQ" alt="Google">
+                        <span>Google</span>
+                    </button>
+                    <button type="button" class="social-btn">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0aKvzK6zcBmNbSWTiIOIKxCAlZGd7vv97g5PfLBfAMShSJeLWr0B_g7HEi86bn748DCZVs-nejba6aI0mBDwPQr9lmIYYKKmAAqaYl9XsVfe1yDmO4Dqn8YW9AVT5vvfwuScOrcZtboHix-bLkTRfsBvfHZVyRbpeOn0-458ms7g229-G4BEktazIxUCmasjv2HXfJHiA4eKu5rUPKW7_2AK0wMgqd6nBEerrGtYtpleBw4M79Sm2Cg" alt="Apple">
+                        <span>Apple</span>
+                    </button>
+                </div>
+            </form>
+
+            <p class="text-body-sm text-muted" style="text-align: center; margin-top: var(--space-stack-md);">
+                New to unipet? <a href="#" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Create an account</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer links -->
+    <footer class="login-footer">
+        <a href="#">Privacy Policy</a>
+        <span>•</span>
+        <a href="#">Terms of Service</a>
+        <span>•</span>
+        <a href="#">Help Center</a>
+    </footer>
+
+    <!-- Core Database Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // Check if user is already logged in
+        document.addEventListener("DOMContentLoaded", function() {
+            checkAuthRedirect();
+        });
+
+        // Toggle password view
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById("password");
+            const pwIcon = document.getElementById("pw-icon");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                pwIcon.textContent = "visibility_off";
+            } else {
+                passwordInput.type = "password";
+                pwIcon.textContent = "visibility";
+            }
+        }
+
+        // Handle login submit
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            
+            if (login(email, password)) {
+                // Success, route to dashboard
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Please enter valid credentials.");
+            }
+        }
+
+        // Parallax blobs
+        document.addEventListener("mousemove", function(e) {
+            const blobs = document.querySelectorAll(".pastel-blob");
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 15;
+                const xPos = (x - 0.5) * speed;
+                const yPos = (y - 0.5) * speed;
+                blob.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

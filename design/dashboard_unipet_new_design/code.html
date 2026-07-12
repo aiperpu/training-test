@@ -1,0 +1,432 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Unipet | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fbcfe822 50%, #e5eeff 100%);
+            min-height: 100vh;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1c3c9;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#46617f",
+                        "primary-container": "#fbcfe8",
+                        "on-primary-container": "#78566b",
+                        "on-background": "#121c28",
+                        "on-tertiary-container": "#4a55bd",
+                        "surface-container-highest": "#d9e3f4",
+                        "primary-fixed-dim": "#e5bad3",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "outline-variant": "#d1c3c9",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-fixed": "#001d35",
+                        "tertiary": "#4953bc",
+                        "on-tertiary-fixed": "#000767",
+                        "tertiary-fixed": "#e0e0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#2c1325",
+                        "secondary-fixed": "#d0e4ff",
+                        "surface-container-low": "#eef4ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed-variant": "#5c3d51",
+                        "surface-variant": "#d9e3f4",
+                        "on-secondary-fixed-variant": "#2d4965",
+                        "secondary-container": "#c1dcff",
+                        "primary-fixed": "#ffd8ed",
+                        "outline": "#807479",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#2f3aa3",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#27313e",
+                        "surface-tint": "#765469",
+                        "inverse-primary": "#e5bad3",
+                        "secondary-fixed-dim": "#adc9eb",
+                        "tertiary-container": "#d6d8ff",
+                        "on-surface-variant": "#4e4449",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dfe9fa",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d1dbec",
+                        "secondary": "#45607e",
+                        "on-surface": "#121c28",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#765469",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "container-padding": "24px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "stack-md": "24px",
+                        "stack-sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "headline-sm": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col h-screen p-container-padding border-r border-outline-variant/20 bg-surface-container-lowest fixed left-0 top-0 w-[280px] z-50">
+<div class="flex items-center gap-base mb-stack-lg">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-sm font-bold text-primary">unipet</h1>
+<p class="font-label-md text-label-sm text-on-surface-variant">Pet Care Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-stack-sm bg-primary-container text-on-primary-container rounded-full px-gutter py-stack-sm Active: translate-x-1 transition-transform" href="{{DATA:SCREEN:SCREEN_2}}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full transition-all duration-200" href="{{DATA:SCREEN:SCREEN_21}}">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-md text-label-md">Pets</span>
+</a>
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full transition-all duration-200" href="{{DATA:SCREEN:SCREEN_10}}">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-lg space-y-base">
+<button class="w-full bg-tertiary text-on-tertiary font-label-md py-stack-sm px-gutter rounded-full hover:shadow-lg transition-all mb-stack-md flex items-center justify-center gap-base">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Add New Pet
+            </button>
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-stack-sm text-on-surface-variant px-gutter py-stack-sm hover:bg-surface-container-high rounded-full" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-[280px] min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-container-padding py-base bg-surface/80 backdrop-blur-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-gutter lg:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">unipet</h1>
+</div>
+<div class="hidden md:flex items-center bg-surface-container-low px-gutter py-2 rounded-full w-96 border border-outline-variant/30">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Search pets, records, or vets..." type="text">
+</div>
+<div class="flex items-center gap-gutter">
+<button class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="flex items-center gap-stack-sm ml-base">
+<a href="{{DATA:SCREEN:SCREEN_16}}" class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-primary-container hover:scale-105 transition-transform"><img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly young pet owner with a warm smile, set against a soft, out-of-focus home interior background. The lighting is bright and natural, reflecting the minimalist and clean aesthetic of the unipet brand. The composition is a close-up, emphasizing a caring and reliable personality consistent with the design system's tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeksdOzLLXtBRtIJHsgy3bAnROXxjXWCVbEK8TGD5fR5cQAsqJIzvHFrbZkJaEiDkDMR1uJE2aOQSzsJPlji1kjSEcnk8mDUckNXnb_qjwUlU9xmEo3Y25SqAmmI4M7A--oQMbULLZz6BpuPqBuhCfrn5N8Ea7vDdHJm6gVlg4FBE5xKeP7R9K4XsApxquWanYWM8bGlVPYCUa1Dr7d_VJKyrMx5ywxbfFM1WK8OEQeWCSkBRcVlPeNA"></a>
+</div>
+</div>
+</header>
+<div class="p-container-padding max-w-[1400px] mx-auto">
+<!-- Health Stats Summary Bar -->
+<section class="mb-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-card p-gutter rounded-xl shadow-sm border border-white/50 flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vaccines</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">Total Vaccines</p>
+<h3 class="font-headline-md text-headline-md text-primary">24</h3>
+</div>
+</div>
+<div class="glass-card p-gutter rounded-xl shadow-sm border border-white/50 flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_available</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">Appointments</p>
+<h3 class="font-headline-md text-headline-md text-secondary">03</h3>
+</div>
+</div>
+<div class="glass-card p-gutter rounded-xl shadow-sm border border-white/50 flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">Health Score</p>
+<div class="flex items-baseline gap-1">
+<h3 class="font-headline-md text-headline-md text-tertiary">98</h3>
+<span class="text-label-sm text-on-surface-variant">/100</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-stack-lg">
+<!-- Pet Overview Section (Bento Grid Style) -->
+<div class="xl:col-span-2 space-y-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">My Pets</h2>
+<button class="text-primary font-label-md hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Mochi's Card -->
+<div class="group glass-card rounded-3xl overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg border border-white/60">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A beautiful Samoyed dog named Mochi with fluffy white fur and a happy expression, sitting in a sunny garden. The lighting is warm and soft, creating a dreamy, caring atmosphere. The photo is professionally taken with a shallow depth of field, highlighting the pet's character against a lush green background. The style is clean, modern, and heartwarming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnipZPyykXs01dWF8ZCNbwKkH_6EG_dispBvEzevAJ7gU169pAgKHyGevr-_oG4yAMiFkpNsim9Fs-Kiw37YD6KjGXvQh7DrVfwrDJt-wilvaimF-qUXKWDD3oUg1tpgOzISLwXz6lu9FGpCwj_Oj7Nz8ELpVv91eINqJxjiGmG1CCde3D9ouapvttllcbJRZlnzN0EjOJmcwFJHQK3AF-djHkYKg-N0gZOY0JZgr4Ps3AOY4S9UHibA">
+<div class="absolute top-4 left-4">
+<span class="bg-primary-container/90 text-on-primary-container px-3 py-1 rounded-full font-label-md text-label-sm backdrop-blur-sm">Dog • 2y</span>
+</div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface">Mochi</h3>
+<span class="bg-surface-container-highest text-tertiary px-3 py-1 rounded-full font-label-sm text-label-sm">Perfect Health</span>
+</div>
+<div class="space-y-base text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+<span class="">Next: Rabies Booster (12 days)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+<span class="">Current Weight: 18.5 kg</span>
+</div>
+</div>
+<a href="{{DATA:SCREEN:SCREEN_24}}" class="mt-stack-md w-full bg-primary-container text-on-primary-container font-label-md py-2 rounded-xl transition-colors hover:bg-primary-fixed flex justify-center items-center">View Medical Profile</a>
+</div>
+</div>
+<!-- Luna's Card -->
+<div class="group glass-card rounded-3xl overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg border border-white/60">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A sleek, elegant Siamese cat named Luna with striking blue eyes, lounging on a minimalist beige velvet sofa. The lighting is soft and high-key, emphasizing a clean and calming home environment. The photography uses a soft-focus background to make the cat stand out. The image conveys a sense of tranquility, luxury, and meticulous care, aligning with the unipet brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCToc1aP5Yzm4tPMNH-dKDSRi1lmEhsRB4nibbEWi34IjTfl1cwGYsmD1Fb9xwldnZY39IcsWGsLQOmwfskKX0Zfu6-7Z9grTru_CL8qIsrKzs9g7El3J8_XitmkUnCuTbCrRnZ6ao7DNHG0pjKjoIZBfzZf2jB98yYbFZitpRjPqxAn4afe5HAnAI-KFFzQkl9wV_o5TjlaPFa51l-BGY7ftWNP1esrNBK44aJeVPzwm-OE_XtmC0sMw">
+<div class="absolute top-4 left-4">
+<span class="bg-secondary-container/90 text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-sm backdrop-blur-sm">Cat • 4y</span>
+</div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface">Luna</h3>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-sm text-label-sm">1 Action Needed</span>
+</div>
+<div class="space-y-base text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="">Overdue: Dental Checkup</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+<span class="">Current Weight: 4.2 kg</span>
+</div>
+</div>
+<a href="{{DATA:SCREEN:SCREEN_24}}" class="mt-stack-md w-full bg-secondary-container text-on-secondary-container font-label-md py-2 rounded-xl transition-colors hover:bg-secondary-fixed flex justify-center items-center">View Medical Profile</a>
+</div>
+</div>
+</div>
+<!-- Additional Bento Elements -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="md:col-span-2 glass-card p-gutter rounded-3xl border border-white/60">
+<div class="flex items-center justify-between mb-stack-md">
+<h4 class="font-headline-sm text-headline-sm">Activity Insights</h4>
+<span class="material-symbols-outlined text-outline">insights</span>
+</div>
+<div class="flex items-end gap-3 h-32 px-2">
+<div class="w-full bg-primary/20 rounded-t-lg h-[40%]"></div>
+<div class="w-full bg-primary/30 rounded-t-lg h-[60%]"></div>
+<div class="w-full bg-primary/40 rounded-t-lg h-[85%]"></div>
+<div class="w-full bg-primary rounded-t-lg h-[70%]"></div>
+<div class="w-full bg-primary/60 rounded-t-lg h-[95%]"></div>
+<div class="w-full bg-primary/50 rounded-t-lg h-[50%]"></div>
+<div class="w-full bg-primary/30 rounded-t-lg h-[30%]"></div>
+</div>
+<div class="flex justify-between mt-2 text-label-sm text-on-surface-variant px-1">
+<span class="">Mon</span><span class="">Tue</span><span class="">Wed</span><span class="">Thu</span><span class="">Fri</span><span class="">Sat</span><span class="">Sun</span>
+</div>
+</div>
+<div class="bg-tertiary-container/30 p-gutter rounded-3xl flex flex-col justify-between border border-tertiary-container/20">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-tertiary shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+</div>
+<div>
+<p class="font-label-md text-on-tertiary-fixed-variant">Tip of the Day</p>
+<p class="text-body-sm mt-1 text-on-tertiary-fixed-variant">Keep Luna hydrated by adding more wet food to her diet.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Appointments Timeline -->
+<div class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Timeline</h2>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="glass-card rounded-3xl p-stack-md border border-white/60 h-full relative overflow-hidden">
+<div class="absolute left-10 top-0 bottom-0 w-px bg-outline-variant/30"></div>
+<div class="space-y-stack-lg relative">
+<!-- Timeline Item 1 -->
+<div class="flex gap-gutter group cursor-pointer">
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-white border-4 border-primary-container flex items-center justify-center shadow-sm text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-label-sm font-label-md text-primary">Tomorrow, 10:30 AM</p>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1">General Checkup</h4>
+<p class="text-body-sm text-on-surface-variant">Dr. Sarah Miller • Happy Paws Clinic</p>
+<div class="mt-base flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A small thumbnail portrait of Mochi the Samoyed, looking happy. The lighting is bright and cheerful, mirroring the pet's health status." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAovywMoB5nWlAEqv25QWpMcf1yBGrHDf5j66DMkz-FscrleoOsC-irvnq0evdkDUDG2qhsVffhf4InuJ9kzfnSbE1fVO9ErzJ_oWsOMT4Wyu40dGtaHjzOYgJ_zk8RVzFLDNoZI1l8JnyLRlX6QuAU8WhwvUYLmzgdhah_DmJMiakQRNLl5vGzS2enPtIrr6CjBIQ_-d-WiUpevuYvpo4b0xKAc0Y73uT30oTHYqmOltQd1LMFtGY7bg">
+</div>
+<span class="text-label-sm text-on-surface-variant">For Mochi</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex gap-gutter group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-white border-4 border-secondary-container flex items-center justify-center shadow-sm text-secondary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">content_cut</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-label-sm font-label-md text-secondary">Aug 24, 2:00 PM</p>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1">Grooming Session</h4>
+<p class="text-body-sm text-on-surface-variant">Puffy Fur Spa • Central Mall</p>
+<div class="mt-base flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A small thumbnail portrait of Luna the Siamese cat. The lighting is soft and calming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC53o3eMpism-nq4nmMvDQ_hmp_NNWELDJ0CA08rFR4nYiKpBX-9Xsp-vhgbxby5HoK29bWxN85uA6Eyqa6r9DK_Vqtqfko2IeavGbzzLNf4gBPa9LWka_uVR6FMYUwRsC1fAJA0YKTjULLP-DXD9f0JBPR_W5zxfWU4yLrmWgtfbqK6UY3smFjU5lgxTAtHBTefHkRxFHHbihhWztskW7ZRxNn7wmQSKNLNdLEWc1ztpm5HM0pMTm-mg">
+</div>
+<span class="text-label-sm text-on-surface-variant">For Luna</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 (Completed) -->
+<div class="flex gap-gutter opacity-40">
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shadow-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-label-sm font-label-md">Aug 18, 9:00 AM</p>
+<h4 class="font-headline-sm text-headline-sm line-through">Vaccination: Distemper</h4>
+<p class="text-body-sm">City Vet Hospital</p>
+</div>
+</div>
+</div>
+<!-- Sticky Book Appointment Button -->
+<button class="mt-stack-lg w-full bg-on-surface text-surface py-stack-sm rounded-2xl font-label-md flex items-center justify-center gap-2 hover:bg-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+                            Book Appointment
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-lg border-t border-outline-variant/20 flex justify-around items-center py-stack-sm z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-[10px] font-label-md">Pets</span>
+</a>
+<div class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center -mt-8 shadow-lg border-4 border-surface">
+<span class="material-symbols-outlined">add</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+
+
+</body></html>
